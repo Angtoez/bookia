@@ -1,6 +1,6 @@
 // Estructura común de todas las páginas: cabecera (menú, logotipo, búsqueda y usuario) y
 // contenido principal.
-import { Link, Outlet } from 'react-router';
+import { Link, Outlet, ScrollRestoration } from 'react-router';
 import { BookIcon } from './BookIcon.jsx';
 import { FlashNotice } from './FlashNotice.jsx';
 import { NavBar } from './NavBar.jsx';
@@ -49,6 +49,11 @@ export function Layout({ children }) {
         {children ?? <Outlet />}
       </main>
       <SiteFooter />
+      {/* Cada navegación nueva empieza arriba (si no, la página siguiente conservaba el scroll
+          de la anterior y avisos como «Tu cuenta se ha borrado» quedaban fuera de la vista). Al
+          volver atrás se recupera la posición guardada, aunque solo aproximada en el catálogo:
+          sus datos cargan después. Los enlaces con #ancla bajan a su sección. */}
+      <ScrollRestoration />
     </div>
   );
 }

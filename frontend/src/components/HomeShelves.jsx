@@ -47,7 +47,8 @@ export function TopRatedShelf() {
   return (
     <BookShelf
       id="mejor-valorados"
-      title="Los mejor valorados | Elegidos por los lectores"
+      title="Los mejor valorados"
+      tagline="Elegidos por los lectores"
       subtitle="Las lecturas con mejores reseñas de nuestro catálogo, según Open Library."
       items={items}
     />
