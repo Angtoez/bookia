@@ -31,7 +31,7 @@ Aplicación web para consultar libros y saber en qué puntos de venta están dis
 | SPA: cabecera con búsqueda y menú lateral (con los géneros), portada de estilo editorial (banner y carruseles) y ficha del libro en tres columnas con sinopsis | ✅ |
 | Pulido transversal (fase 10): lint, cobertura, licencias, accesibilidad y móvil a 360 px, y este README | ✅ |
 | Pulido transversal (fase 10): pruebas de autorización por rol y de rendimiento | ✅ |
-| Recorrido manual de `quickstart.md` (T135) | ⏳ pendiente |
+| Recorridos manuales de la 001 (T135) y de Mi cuenta (T046): resultados en `specs/*/checklists/validation.md` | ✅ |
 | Política de privacidad (`/privacidad`) y aviso en el registro | ✅ |
 | Mi cuenta (feature 002): ver y cambiar el nombre, cambiar la contraseña cerrando las demás sesiones, descargar los datos y borrar la cuenta | ✅ |
 

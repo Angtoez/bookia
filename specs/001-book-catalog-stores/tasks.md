@@ -677,7 +677,7 @@ description: "Lista de tareas de la feature 001-book-catalog-stores"
 - [x] T132 [P] Ejecuta `npm run licenses` y confirma que la única excepción directa es `dotenv` y que todas las transitivas tienen licencia permisiva.
 - [x] T133 [P] Revisa la accesibilidad y el diseño *responsive* de todas las páginas a 360 px y en escritorio: `label` en todos los campos, foco visible, `ConfirmDialog` con foco atrapado y cierre con Esc, y estados que no dependen solo del color. Corrige lo que falle en `frontend/src/components/` y `frontend/src/pages/`.
 - [x] T134 [P] Crea `README.md` en `bookia/`, en español: qué es Bookia, requisitos, cómo arrancar (remitiendo a `specs/001-book-catalog-stores/quickstart.md`), scripts y estructura de carpetas.
-- [ ] T135 Recorre a mano los 8 escenarios de `specs/001-book-catalog-stores/quickstart.md` § Escenarios de validación manual y anota cualquier diferencia en `specs/001-book-catalog-stores/checklists/validation.md`.
+- [x] T135 Recorre a mano los 8 escenarios de `specs/001-book-catalog-stores/quickstart.md` § Escenarios de validación manual y anota cualquier diferencia en `specs/001-book-catalog-stores/checklists/validation.md`.
 
 ---
 
