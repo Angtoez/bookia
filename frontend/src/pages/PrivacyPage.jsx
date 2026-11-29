@@ -9,12 +9,12 @@ import { Link } from 'react-router';
  * pendientes: hay que rellenarlos antes de publicar Bookia.
  */
 export const PRIVACY_OWNER = {
-  name: null, // Persona o empresa responsable de Bookia.
-  address: null, // Domicilio completo.
-  email: null, // Correo para ejercer los derechos de privacidad.
+  name: 'Angel de Jesus Torres Temporal', // Persona o empresa responsable de Bookia.
+  address: 'Huauchinango, Puebla', // Domicilio (Bookia es un proyecto escolar).
+  email: 'bookiahuau@gmail.com', // Correo para ejercer los derechos de privacidad.
 };
 
-export const PRIVACY_UPDATED = '26 de noviembre de 2026';
+export const PRIVACY_UPDATED = '29 de noviembre de 2026';
 
 function Owner({ field, label }) {
   const value = PRIVACY_OWNER[field];
