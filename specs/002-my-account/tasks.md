@@ -296,7 +296,7 @@ Son las de la [feature 001](../001-book-catalog-stores/tasks.md#convenciones-par
   Cambia `PRIVACY_UPDATED` a la fecha del cambio y actualiza su prueba.
 - [X] T044 Actualiza `CLAUDE.md` (estado del proyecto y frontend: `/me/account`, `session_version` en el JWT y la regla de no exponerlo) y `README.md` (sección de funcionalidades).
 - [X] T045 Ejecuta `npm run lint` y `npm test`. Corrige los avisos, comprueba que ningún archivo pasa de 300 líneas y que la cobertura sigue por encima del 70 %.
-- [ ] T046 Recorre los 6 pasos del [quickstart](./quickstart.md) § Recorrido manual con cuentas de prueba y anota las diferencias en `specs/002-my-account/checklists/validation.md`.
+- [x] T046 Recorre los 6 pasos del [quickstart](./quickstart.md) § Recorrido manual con cuentas de prueba y anota las diferencias en `specs/002-my-account/checklists/validation.md`.
 
 ---
 
