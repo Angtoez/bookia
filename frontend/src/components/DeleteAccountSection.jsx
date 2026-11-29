@@ -40,8 +40,14 @@ export function DeleteAccountSection() {
     try {
       await deleteAccount({ password });
       // Primero se sale de Mi cuenta: si la sesión se vaciara antes, RequireAuth llevaría al
-      // inicio de sesión.
-      navigate('/', { replace: true, state: { notice: 'Tu cuenta se ha borrado' } });
+      // inicio de sesión. Con el router en modo data, navigate es asíncrono y aplica la ruta en
+      // una transición, que una actualización urgente como clearSession adelantaría: por eso se
+      // espera a la navegación y se pide con flushSync que la portada quede pintada antes.
+      await navigate('/', {
+        replace: true,
+        flushSync: true,
+        state: { notice: 'Tu cuenta se ha borrado' },
+      });
       clearSession();
     } catch (err) {
       const message = err.fieldErrors?.password;

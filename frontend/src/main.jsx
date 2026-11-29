@@ -1,7 +1,9 @@
 // Punto de entrada de la SPA: React Router en modo data y la sesión por encima del router.
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, RouterProvider } from 'react-router';
+import { createBrowserRouter } from 'react-router';
+// El RouterProvider de react-router/dom es el que aplica la opción flushSync de navigate.
+import { RouterProvider } from 'react-router/dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import './index.css';
 import { routes } from './routes.jsx';
