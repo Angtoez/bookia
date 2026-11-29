@@ -1,6 +1,15 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import { useState } from 'react';
+import { flushSync } from 'react-dom';
+import {
+  createMemoryRouter,
+  MemoryRouter,
+  Route,
+  RouterProvider,
+  Routes,
+  useLocation,
+} from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../src/hooks/useAuth.js', () => ({ useAuth: vi.fn() }));
@@ -10,6 +19,7 @@ const { useAuth } = await import('../../src/hooks/useAuth.js');
 const { deleteAccount } = await import('../../src/services/accountService.js');
 const { ApiError } = await import('../../src/services/apiClient.js');
 const { DeleteAccountSection } = await import('../../src/components/DeleteAccountSection.jsx');
+const { RequireAuth } = await import('../../src/components/RequireAuth.jsx');
 
 let clearSession;
 
@@ -102,5 +112,54 @@ describe('DeleteAccountSection', () => {
     expect(deleteAccount).toHaveBeenCalledWith({ password: 'secreto123' });
     expect(await screen.findByText('Portada: Tu cuenta se ha borrado')).toBeInTheDocument();
     expect(clearSession).toHaveBeenCalled();
+  });
+
+  // Regresión: con el router en modo data (el de la app), navigate aplica la nueva ruta en una
+  // transición. Si la sesión se vaciaba antes de que la portada estuviera pintada, React volvía a
+  // pintar Mi cuenta sin sesión y RequireAuth mandaba al inicio de sesión.
+  it('con un router data, la portada ya está pintada cuando se vacía la sesión', async () => {
+    const user = userEvent.setup();
+    deleteAccount.mockResolvedValue(null);
+    let homeShownWhenCleared = null;
+    function AuthState({ children }) {
+      const [status, setStatus] = useState('authenticated');
+      useAuth.mockImplementation(() => ({
+        status,
+        user: status === 'authenticated' ? { name: 'Ana', role: 'user' } : null,
+        clearSession: () => {
+          homeShownWhenCleared = screen.queryByText(/^Portada:/) !== null;
+          setStatus('anonymous');
+        },
+      }));
+      return children;
+    }
+    const router = createMemoryRouter(
+      [
+        {
+          path: '/me/account',
+          element: (
+            <RequireAuth>
+              <DeleteAccountSection />
+            </RequireAuth>
+          ),
+        },
+        { path: '/login', element: <p>Inicio de sesión</p> },
+        { path: '/', element: <Home /> },
+      ],
+      { initialEntries: ['/me/account'] },
+    );
+    render(
+      <AuthState>
+        {/* Como el RouterProvider de react-router/dom que usa main.jsx. */}
+        <RouterProvider router={router} flushSync={flushSync} />
+      </AuthState>,
+    );
+    const dialog = await open(user);
+    await user.type(within(dialog).getByLabelText('Tu contraseña'), 'secreto123');
+    await user.click(within(dialog).getByRole('button', { name: 'Borrar la cuenta' }));
+    expect(await screen.findByText('Portada: Tu cuenta se ha borrado')).toBeInTheDocument();
+    expect(homeShownWhenCleared).toBe(true);
+    expect(screen.queryByText('Inicio de sesión')).not.toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/');
   });
 });
