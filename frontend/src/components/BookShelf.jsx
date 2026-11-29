@@ -82,12 +82,15 @@ function ShelfSkeleton() {
 }
 
 /**
- * @param {{id?: string, title: string, subtitle?: string, tone?: 'white'|'muted',
+ * @param {{id?: string, title: string, tagline?: string, subtitle?: string,
+ *   tone?: 'white'|'muted',
  *   items?: {book: object, badge?: string, meta?: React.ReactNode}[],
  *   actions?: React.ReactNode}} props
+ *   tagline: línea corta bajo el título (antes iba en el propio título tras «|», que en móvil
+ *   se partía en dos líneas con la barra colgando).
  *   items: sin definir mientras cargan (se ve un esqueleto).
  */
-export function BookShelf({ id, title, subtitle, tone = 'white', items, actions }) {
+export function BookShelf({ id, title, tagline, subtitle, tone = 'white', items, actions }) {
   const titleId = useId();
   const trackId = useId();
   const trackRef = useRef(null);
@@ -151,6 +154,9 @@ export function BookShelf({ id, title, subtitle, tone = 'white', items, actions 
           >
             {title}
           </h2>
+          {tagline && (
+            <p className="mt-1 text-sm font-semibold text-primary-700 sm:text-base">{tagline}</p>
+          )}
           {subtitle && <p className="mt-2 text-stone-600">{subtitle}</p>}
         </div>
 

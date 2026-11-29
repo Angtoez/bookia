@@ -96,9 +96,8 @@ describe('CatalogPage', () => {
     expect(screen.getByRole('region', { name: 'Cómo funciona' })).toBeInTheDocument();
     expect(screen.getByText('Sección: mejor valorados')).toBeInTheDocument();
     expect(screen.getByText('Sección: cómics y manga')).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: 'Todos los libros | Explora la colección' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Todos los libros' })).toBeInTheDocument();
+    expect(screen.getByText('Explora la colección')).toBeInTheDocument();
     expect(await screen.findAllByRole('article')).toHaveLength(1);
     unmount();
 

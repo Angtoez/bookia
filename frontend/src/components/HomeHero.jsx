@@ -154,7 +154,7 @@ export function HomeHero() {
             type="button"
             aria-current={i === index ? 'true' : undefined}
             onClick={() => setIndex(i)}
-            className="grid h-6 place-items-center rounded-full px-0.5 focus-visible:outline-2 focus-visible:outline-white"
+            className="grid h-6 min-w-6 place-items-center rounded-full px-0.5 focus-visible:outline-2 focus-visible:outline-white"
           >
             <span
               className={`block h-2 rounded-full transition-all ${

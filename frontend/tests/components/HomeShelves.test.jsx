@@ -49,8 +49,10 @@ describe('TopRatedShelf', () => {
     ]);
     renderIn(<TopRatedShelf />);
     const section = screen.getByRole('region', {
-      name: 'Los mejor valorados | Elegidos por los lectores',
+      name: 'Los mejor valorados',
     });
+    // El lema va en su propia línea, no en el título tras «|» (en móvil la barra quedaba colgando).
+    expect(within(section).getByText('Elegidos por los lectores').tagName).toBe('P');
     const links = await within(section).findAllByRole('link');
     expect(links).toHaveLength(2);
     expect(links[0]).toHaveAttribute('href', '/books/b1');

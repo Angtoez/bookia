@@ -105,8 +105,11 @@ export function CatalogPage() {
               id="todos-los-libros-titulo"
               className="font-sans text-xl font-bold tracking-wide text-stone-900 uppercase sm:text-2xl"
             >
-              Todos los libros | Explora la colección
+              Todos los libros
             </h2>
+            <p className="mt-1 text-sm font-semibold text-primary-700 sm:text-base">
+              Explora la colección
+            </p>
             <div className="mt-2 flex justify-center">{summary}</div>
           </div>
           <GenreChips />
