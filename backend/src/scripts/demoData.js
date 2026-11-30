@@ -3,8 +3,10 @@
 // Open Library, y la editorial es la de esa edición. El año es el de la obra original.
 import { CATALOG_BOOKS, CATALOG_STORE_BOOKS } from './demoCatalog.js';
 import { COMICS_MANGA_BOOKS, COMICS_MANGA_STORE_BOOKS } from './demoComicsManga.js';
+import { EXTRA_BOOKS, EXTRA_STORE_BOOKS } from './demoCatalogExtra.js';
 import { CATALOG_SYNOPSES } from './demoSynopses.js';
 import { COMICS_MANGA_SYNOPSES } from './demoSynopsesComicsManga.js';
+import { EXTRA_SYNOPSES } from './demoSynopsesExtra.js';
 
 export const DEMO_STORES = [
   {
@@ -37,6 +39,7 @@ export const DEMO_STORES = [
 const BOOKS = [
   ...CATALOG_BOOKS,
   ...COMICS_MANGA_BOOKS,
+  ...EXTRA_BOOKS,
   {
     title: 'Cien años de soledad',
     author: 'Gabriel García Márquez',
@@ -149,7 +152,7 @@ const BOOKS = [
   },
 ];
 
-const SYNOPSES = { ...CATALOG_SYNOPSES, ...COMICS_MANGA_SYNOPSES };
+const SYNOPSES = { ...CATALOG_SYNOPSES, ...COMICS_MANGA_SYNOPSES, ...EXTRA_SYNOPSES };
 
 // La sinopsis va en `description`; la que esté escrita arriba tiene prioridad.
 export const DEMO_BOOKS = BOOKS.map((book) => ({
@@ -161,6 +164,7 @@ export const DEMO_BOOKS = BOOKS.map((book) => ({
 export const DEMO_STORE_BOOKS = [
   ...CATALOG_STORE_BOOKS,
   ...COMICS_MANGA_STORE_BOOKS,
+  ...EXTRA_STORE_BOOKS,
   [0, '9780307474728', 5, 29900],
   [1, '9780307474728', 2, null],
   [2, '9780307474728', 0, null], // agotado
