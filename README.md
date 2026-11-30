@@ -103,7 +103,7 @@ Todos los comandos se ejecutan desde `bookia/`:
 npm install          # dependencias del monorepo (workspaces backend y frontend)
 npm run db:check     # comprueba la conexión, el replica set y las transacciones (no escribe nada)
 npm run seed         # crea colecciones e índices, los 21 géneros y el administrador inicial
-npm run seed:demo    # opcional: 194 libros con sinopsis y 4 tiendas ficticias en Huauchinango, Puebla
+npm run seed:demo    # opcional: 694 libros con sinopsis y 4 tiendas ficticias en Huauchinango, Puebla
 npm run dev          # API en http://localhost:3000/api y SPA en http://localhost:5173, con recarga automática
 ```
 
