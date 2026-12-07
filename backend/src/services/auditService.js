@@ -16,6 +16,19 @@ export function toSnapshot(value) {
   return plain;
 }
 
+/** Pasa una entrada de record() al formato de audit_logs. */
+function toLog(entry) {
+  return {
+    user_id: entry.userId ?? null,
+    action: entry.action,
+    entity_type: entry.entityType,
+    entity_id: entry.entityId,
+    entity_label: entry.entityLabel ?? '',
+    before: toSnapshot(entry.before),
+    after: toSnapshot(entry.after),
+  };
+}
+
 /**
  * Registra una operación crítica.
  * @param {{userId: any, action: string, entityType: string, entityId: any,
@@ -23,19 +36,17 @@ export function toSnapshot(value) {
  * @param {import('mongoose').ClientSession} session
  */
 export async function record(entry, session) {
-  const [log] = await AuditLog.create(
-    [
-      {
-        user_id: entry.userId ?? null,
-        action: entry.action,
-        entity_type: entry.entityType,
-        entity_id: entry.entityId,
-        entity_label: entry.entityLabel ?? '',
-        before: toSnapshot(entry.before),
-        after: toSnapshot(entry.after),
-      },
-    ],
-    { session },
-  );
+  const [log] = await AuditLog.create([toLog(entry)], { session });
   return log;
+}
+
+/**
+ * Registra varias operaciones con una sola escritura. Las bajas en cascada pueden auditar cientos
+ * de asociaciones: una a una no caben en el límite de 60 s de las transacciones de Atlas.
+ * @param {Parameters<typeof record>[0][]} entries
+ * @param {import('mongoose').ClientSession} session
+ */
+export async function recordMany(entries, session) {
+  if (entries.length === 0) return [];
+  return AuditLog.insertMany(entries.map(toLog), { session });
 }

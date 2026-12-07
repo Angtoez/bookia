@@ -5,24 +5,22 @@ import { Favorite } from '../models/Favorite.js';
 import { Store } from '../models/Store.js';
 import { StoreBook } from '../models/StoreBook.js';
 import { notFound } from '../utils/httpError.js';
-import { record } from './auditService.js';
+import { record, recordMany } from './auditService.js';
 import { cancelActiveFor } from './reservationTransitions.js';
 
 async function deleteStoreBooks(filter, actorId, labelOf, session) {
   const storeBooks = await StoreBook.find(filter).session(session);
-  for (const sb of storeBooks) {
-    await record(
-      {
-        userId: actorId,
-        action: 'delete',
-        entityType: 'store_book',
-        entityId: sb._id,
-        entityLabel: labelOf(sb),
-        before: sb,
-      },
-      session,
-    );
-  }
+  await recordMany(
+    storeBooks.map((sb) => ({
+      userId: actorId,
+      action: 'delete',
+      entityType: 'store_book',
+      entityId: sb._id,
+      entityLabel: labelOf(sb),
+      before: sb,
+    })),
+    session,
+  );
   await StoreBook.deleteMany(filter).session(session);
   return storeBooks.length;
 }
