@@ -1,7 +1,8 @@
 // Datos de demostración. Los establecimientos son librerías reales de Huauchinango, Puebla, con los
 // datos de directorios que reproducen el DENUE del INEGI (clase SCIAN 465312), consultados el
-// 07/12/2026. Solo la Librería Diamante tiene horario publicado (Waze); el de las demás está por
-// confirmar. El inventario que se les asigna es ilustrativo, no el real de cada librería.
+// 07/12/2026. Solo la Librería Diamante tiene horario publicado (Waze); el de las demás es una
+// estimación igual a ese (marcada «estimado»). El inventario que se les asigna es
+// ilustrativo, no el real de cada librería.
 // Los ISBN son de ediciones reales en español, comprobados en Open Library, y la editorial es la
 // de esa edición. El año es el de la obra original.
 import { CATALOG_BOOKS, CATALOG_STORE_BOOKS } from './demoCatalog.js';
@@ -21,19 +22,19 @@ export const DEMO_STORES = [
   {
     name: 'Librería Guadalupana',
     address: 'Santos Degollado 51, Col. Centro, 73160 Huauchinango, Puebla',
-    opening_hours: 'Horario por confirmar',
+    opening_hours: 'L–S 9:00–18:00; D cerrado (estimado)',
     phone: '776 762 2334',
   },
   {
     name: 'Librería Cristiana La Vid Verdadera',
     address: '20 de Noviembre 34, Col. Centro, 73160 Huauchinango, Puebla',
-    opening_hours: 'Horario por confirmar',
+    opening_hours: 'L–S 9:00–18:00; D cerrado (estimado)',
     phone: '776 762 5541',
   },
   {
     name: 'Librería Keirodan',
     address: 'Leona Vicario 54, Col. Centro, 73160 Huauchinango, Puebla',
-    opening_hours: 'Horario por confirmar',
+    opening_hours: 'L–S 9:00–18:00; D cerrado (estimado)',
     phone: '776 762 0466',
   },
 ];
