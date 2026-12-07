@@ -103,13 +103,13 @@ Todos los comandos se ejecutan desde `bookia/`:
 npm install          # dependencias del monorepo (workspaces backend y frontend)
 npm run db:check     # comprueba la conexión, el replica set y las transacciones (no escribe nada)
 npm run seed         # crea colecciones e índices, los 21 géneros y el administrador inicial
-npm run seed:demo    # opcional: 694 libros con sinopsis y 4 tiendas ficticias en Huauchinango, Puebla
+npm run seed:demo    # opcional: 694 libros con sinopsis y 4 librerías reales de Huauchinango, Puebla
 npm run dev          # API en http://localhost:3000/api y SPA en http://localhost:5173, con recarga automática
 ```
 
 En desarrollo, Vite reenvía `/api` a `http://localhost:3000`, así que la SPA y la API comparten origen y la cookie de sesión (`sameSite: 'strict'`) funciona sin configurar CORS. `npm run build` genera la SPA de producción en `frontend/dist/`.
 
-Los dos *seeds* son idempotentes: puedes ejecutarlos varias veces. Solo insertan lo que falta (géneros por `slug`, libros por ISBN, tiendas por nombre y asociaciones por tienda y libro) y nunca sobrescriben datos editados; la única excepción es que `seed:demo` añade la sinopsis a los libros de demostración que no la tienen. `seed:demo` se niega a ejecutarse con `NODE_ENV=production`. Las tiendas de demostración son ficticias (llevan "(demo)" en el nombre y tienen direcciones de ejemplo). Los libros, en cambio, usan ISBN de ediciones reales, con su portada en Open Library, y sinopsis breves escritas para Bookia.
+Los dos *seeds* son idempotentes: puedes ejecutarlos varias veces. Solo insertan lo que falta (géneros por `slug`, libros por ISBN, tiendas por nombre y asociaciones por tienda y libro) y nunca sobrescriben datos editados; la única excepción es que `seed:demo` añade la sinopsis a los libros de demostración que no la tienen. `seed:demo` se niega a ejecutarse con `NODE_ENV=production`. Las tiendas de demostración son librerías reales de Huauchinango, con nombre, dirección y teléfono tomados de directorios que reproducen el DENUE del INEGI; solo la Librería Diamante tiene horario publicado y a las demás se les pone el mismo horario como estimación, sin confirmar. El inventario que se les asigna es ilustrativo, no el real de cada librería. Si ya habías ejecutado `seed:demo`, las antiguas tiendas «(demo)» siguen en la base de datos: bórralas desde la administración. Los libros, en cambio, usan ISBN de ediciones reales, con su portada en Open Library, y sinopsis breves escritas para Bookia.
 
 ## 4. Calidad
 

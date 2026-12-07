@@ -1,6 +1,10 @@
-// Datos de demostración. Los establecimientos son ficticios (marcados con "demo") y están
-// ubicados en Huauchinango, Puebla. Los ISBN son de ediciones reales en español, comprobados en
-// Open Library, y la editorial es la de esa edición. El año es el de la obra original.
+// Datos de demostración. Los establecimientos son librerías reales de Huauchinango, Puebla, con los
+// datos de directorios que reproducen el DENUE del INEGI (clase SCIAN 465312), consultados el
+// 07/12/2026. Solo la Librería Diamante tiene horario publicado (Waze); el de las demás es una
+// estimación igual a ese, sin confirmar. El inventario que se les asigna es
+// ilustrativo, no el real de cada librería.
+// Los ISBN son de ediciones reales en español, comprobados en Open Library, y la editorial es la
+// de esa edición. El año es el de la obra original.
 import { CATALOG_BOOKS, CATALOG_STORE_BOOKS } from './demoCatalog.js';
 import { COMICS_MANGA_BOOKS, COMICS_MANGA_STORE_BOOKS } from './demoComicsManga.js';
 import { EXTRA_BOOKS, EXTRA_STORE_BOOKS } from './demoCatalogExtra.js';
@@ -10,28 +14,28 @@ import { EXTRA_SYNOPSES } from './demoSynopsesExtra.js';
 
 export const DEMO_STORES = [
   {
-    name: 'Librería Centro (demo)',
-    address: 'Calle de ejemplo 1, Col. Centro, Huauchinango, Puebla',
-    opening_hours: 'L–V 9:00–20:00; S 10:00–14:00',
-    phone: '776 000 0001',
+    name: 'Librería Diamante',
+    address: 'Miguel Hidalgo 6, Col. Centro, 73160 Huauchinango, Puebla',
+    opening_hours: 'L–S 9:00–18:00; D cerrado',
+    phone: '776 762 4792',
   },
   {
-    name: 'Papelería y Libros La Ceiba (demo)',
-    address: 'Calle de ejemplo 2, Col. Centro, Huauchinango, Puebla',
-    opening_hours: 'L–S 9:00–19:00',
-    phone: '776 000 0002',
+    name: 'Librería Guadalupana',
+    address: 'Santos Degollado 51, Col. Centro, 73160 Huauchinango, Puebla',
+    opening_hours: 'L–S 9:00–18:00; D cerrado',
+    phone: '776 762 2334',
   },
   {
-    name: 'Librería del Mercado (demo)',
-    address: 'Calle de ejemplo 3, Huauchinango, Puebla',
-    opening_hours: 'L–D 8:00–15:00',
-    phone: null,
+    name: 'Librería Cristiana La Vid Verdadera',
+    address: '20 de Noviembre 34, Col. Centro, 73160 Huauchinango, Puebla',
+    opening_hours: 'L–S 9:00–18:00; D cerrado',
+    phone: '776 762 5541',
   },
   {
-    name: 'Biblio Café Necaxa (demo)',
-    address: 'Calle de ejemplo 4, Huauchinango, Puebla',
-    opening_hours: 'Ma–D 11:00–21:00',
-    phone: '776 000 0004',
+    name: 'Librería Keirodan',
+    address: 'Leona Vicario 54, Col. Centro, 73160 Huauchinango, Puebla',
+    opening_hours: 'L–S 9:00–18:00; D cerrado',
+    phone: '776 762 0466',
   },
 ];
 
