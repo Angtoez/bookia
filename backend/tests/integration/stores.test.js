@@ -8,6 +8,7 @@ import { clearDb, startDb, stopDb } from '../helpers/db.js';
 import {
   createAdmin,
   createBook,
+  createGenre,
   createStore,
   createStoreBook,
   createUser,
@@ -90,6 +91,28 @@ describe('puntos de venta', () => {
     await request(app).delete(`/api/stores/${s._id}`).set('Cookie', cookie);
     expect(await StoreBook.countDocuments()).toBe(0);
     expect(await Book.exists({ _id: book._id })).toBeTruthy();
+  });
+
+  it('borra una tienda con mucho inventario y audita cada asociación', async () => {
+    const s = await createStore({ name: 'Librería Grande' });
+    const genre = await createGenre();
+    const books = await Promise.all(
+      Array.from({ length: 150 }, () => createBook({ genre_id: genre._id })),
+    );
+    await StoreBook.insertMany(books.map((b) => ({ store_id: s._id, book_id: b._id, stock: 2 })));
+
+    const res = await request(app).delete(`/api/stores/${s._id}`).set('Cookie', cookie);
+
+    expect(res.status).toBe(204);
+    expect(await StoreBook.countDocuments()).toBe(0);
+    const logs = await AuditLog.find({ entity_type: 'store_book', action: 'delete' }).lean();
+    expect(logs).toHaveLength(150);
+    expect(
+      logs.every(
+        (l) => l.entity_label === 'Librería Grande' && l.before?.stock === 2 && l.created_at,
+      ),
+    ).toBe(true);
+    expect(await AuditLog.countDocuments({ entity_type: 'store', action: 'delete' })).toBe(1);
   });
 
   it('todas las rutas exigen administrador', async () => {
