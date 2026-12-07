@@ -33,8 +33,8 @@ export const EXTRA_BOOKS = Object.entries(CATALOG)
 
 const COMIC_GENRES = new Set(['comic-y-novela-grafica', 'manga']);
 
-// Índices de DEMO_STORES: 0 Centro, 1 La Ceiba, 2 Mercado, 3 Biblio Café Necaxa.
-// Cada libro va a dos tiendas; los cómics y mangas, siempre al Biblio Café (la tienda de cómic) y a
+// Índices de DEMO_STORES: 0 Diamante, 1 Guadalupana, 2 La Vid Verdadera, 3 Keirodan.
+// Cada libro va a dos tiendas; los cómics y mangas, siempre a Keirodan (la que hace de tienda de cómic) y a
 // otra. Uno de cada ocho queda agotado en la segunda tienda y uno de cada seis tiene precio propio.
 export const EXTRA_STORE_BOOKS = EXTRA_BOOKS.flatMap((book, index) => {
   const comic = COMIC_GENRES.has(book.genre);

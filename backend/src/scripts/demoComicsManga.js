@@ -191,10 +191,10 @@ export const COMICS_MANGA_BOOKS = Object.entries(CATALOG)
     publication_year: year,
   }));
 
-// Índices de DEMO_STORES: 0 Centro, 1 La Ceiba, 2 Mercado, 3 Biblio Café Necaxa.
-// El Biblio Café es la tienda de cómic y manga: lo tiene todo, con más stock. Cada título está
-// además en La Ceiba o en Centro, alternando, y uno de cada cinco también en el Mercado. Uno de
-// cada nueve está agotado en la segunda tienda y uno de cada seis tiene precio propio en el Café.
+// Índices de DEMO_STORES: 0 Diamante, 1 Guadalupana, 2 La Vid Verdadera, 3 Keirodan.
+// Keirodan hace de tienda de cómic y manga: lo tiene todo, con más stock. Cada título está
+// además en Guadalupana o en Diamante, alternando, y uno de cada cinco también en La Vid Verdadera. Uno de
+// cada nueve está agotado en la segunda tienda y uno de cada seis tiene precio propio en Keirodan.
 export const COMICS_MANGA_STORE_BOOKS = COMICS_MANGA_BOOKS.flatMap((book, index) => {
   const storePrice = index % 6 === 0 ? book.price_cents - 3000 : null;
   const rows = [
