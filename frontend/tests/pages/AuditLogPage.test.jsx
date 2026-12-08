@@ -4,8 +4,10 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../src/services/auditLogsService.js', () => ({ listAuditLogs: vi.fn() }));
+vi.mock('../../src/services/storesService.js', () => ({ listStores: vi.fn() }));
 
 const { listAuditLogs } = await import('../../src/services/auditLogsService.js');
+const { listStores } = await import('../../src/services/storesService.js');
 const { AuditLogPage } = await import('../../src/pages/admin/AuditLogPage.jsx');
 
 const log = (id, extra = {}) => ({
@@ -46,8 +48,17 @@ function renderPage(url = '/admin/audit') {
   );
 }
 
+const STORE_ID = '6ada2d140a661fbfdac74e0d';
+
 beforeEach(() => {
   vi.clearAllMocks();
+  listStores.mockResolvedValue({
+    items: [{ id: STORE_ID, name: 'Librería Diamante' }],
+    page: 1,
+    limit: 50,
+    total: 1,
+    total_pages: 1,
+  });
   listAuditLogs.mockResolvedValue(
     page([
       log('l1'),
@@ -136,5 +147,53 @@ describe('AuditLogPage', () => {
     await waitFor(() =>
       expect(listAuditLogs).toHaveBeenLastCalledWith({ entity_type: 'user', page: 1 }),
     );
+  });
+
+  it('filtra por establecimiento, incluidos los eliminados', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await rowOf('Rayuela');
+    const select = screen.getByRole('combobox', { name: 'Establecimiento' });
+    await screen.findByRole('option', { name: 'Librería Diamante' });
+    await user.selectOptions(select, 'Librería Diamante');
+    await waitFor(() => expect(currentSearch).toBe(`?store=${STORE_ID}`));
+    await waitFor(() =>
+      expect(listAuditLogs).toHaveBeenLastCalledWith({ store: STORE_ID, page: 1 }),
+    );
+    await user.selectOptions(select, 'Establecimientos eliminados');
+    await waitFor(() =>
+      expect(listAuditLogs).toHaveBeenLastCalledWith({ store: 'deleted', page: 1 }),
+    );
+  });
+
+  it('pasa los días a un intervalo en la hora local, con «Hasta» incluido', async () => {
+    renderPage('/admin/audit?from=2026-12-08&to=2026-12-09');
+    await rowOf('Rayuela');
+    expect(listAuditLogs).toHaveBeenCalledWith({
+      page: 1,
+      from: new Date(2026, 11, 8).toISOString(),
+      to: new Date(2026, 11, 10).toISOString(),
+    });
+    expect(screen.getByLabelText('Desde')).toHaveValue('2026-12-08');
+    expect(screen.getByLabelText('Hasta')).toHaveValue('2026-12-09');
+  });
+
+  it('ignora días no válidos, un establecimiento mal escrito y un final anterior al inicio', async () => {
+    renderPage('/admin/audit?from=2026-12-09&to=2026-12-08&store=todas');
+    await rowOf('Rayuela');
+    expect(listAuditLogs).toHaveBeenCalledWith({
+      page: 1,
+      from: new Date(2026, 11, 9).toISOString(),
+    });
+    expect(screen.getByLabelText('Hasta')).toHaveValue('');
+  });
+
+  it('muestra el total y «Quitar filtros» deja la URL limpia', async () => {
+    const user = userEvent.setup();
+    renderPage(`/admin/audit?entity_type=store&store=${STORE_ID}&from=2026-12-08&page=2`);
+    expect(await screen.findByText('3 entradas')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Quitar filtros' }));
+    await waitFor(() => expect(currentSearch).toBe(''));
+    expect(screen.queryByRole('button', { name: 'Quitar filtros' })).toBeNull();
   });
 });

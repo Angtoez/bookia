@@ -3,6 +3,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { AuditLog } from '../../src/models/AuditLog.js';
+import { Store } from '../../src/models/Store.js';
 import { clearDb, startDb, stopDb } from '../helpers/db.js';
 import { createAdmin, createUser, sessionCookieFor } from '../helpers/factories.js';
 
@@ -79,6 +80,99 @@ describe('GET /api/auditLogs', () => {
     const res = await list('?limit=2&page=2');
     expect(res.body).toMatchObject({ page: 2, limit: 2, total: 3, total_pages: 2 });
     expect(res.body.items).toHaveLength(1);
+  });
+
+  describe('filtro por establecimiento', () => {
+    let current;
+    let gone;
+    let logs;
+
+    beforeEach(async () => {
+      current = await Store.create({
+        name: 'Librería Actual',
+        address: 'Calle 1',
+        opening_hours: 'L–S 9:00–18:00',
+      });
+      gone = new mongoose.Types.ObjectId();
+      const sb = (storeId) => ({ _id: new mongoose.Types.ObjectId(), store_id: storeId, stock: 1 });
+      logs = {
+        storeCreated: await createLog({
+          entity_type: 'store',
+          entity_id: current._id,
+          after: { name: 'Librería Actual' },
+        }),
+        bookAdded: await createLog({ entity_type: 'store_book', after: sb(current._id) }),
+        bookRemoved: await createLog({
+          action: 'delete',
+          entity_type: 'store_book',
+          before: sb(current._id),
+        }),
+        goneStore: await createLog({ action: 'delete', entity_type: 'store', entity_id: gone }),
+        goneBook: await createLog({
+          action: 'delete',
+          entity_type: 'store_book',
+          before: sb(gone),
+        }),
+        book: await createLog({}),
+      };
+    });
+
+    const ids = (res) => res.body.items.map((i) => i.id).sort();
+    const idsOf = (...names) => names.map((n) => String(logs[n]._id)).sort();
+
+    it('devuelve el establecimiento y su inventario', async () => {
+      const res = await list(`?store=${current._id}`);
+      expect(res.status).toBe(200);
+      expect(ids(res)).toEqual(idsOf('storeCreated', 'bookAdded', 'bookRemoved'));
+    });
+
+    it('con store=deleted, solo los establecimientos que ya no existen', async () => {
+      const res = await list('?store=deleted');
+      expect(ids(res)).toEqual(idsOf('goneStore', 'goneBook'));
+    });
+
+    it('se combina con entity_type', async () => {
+      const res = await list(`?store=${current._id}&entity_type=store_book`);
+      expect(ids(res)).toEqual(idsOf('bookAdded', 'bookRemoved'));
+    });
+
+    it('rechaza un establecimiento que no es un id ni «deleted»', async () => {
+      const res = await list('?store=todas');
+      expect(res.status).toBe(400);
+    });
+  });
+
+  describe('filtro por fechas', () => {
+    beforeEach(async () => {
+      await createLog({ entity_label: 'Día 7', created_at: new Date('2026-12-07T20:00:00Z') });
+      await createLog({ entity_label: 'Día 8', created_at: new Date('2026-12-08T10:00:00Z') });
+      await createLog({ entity_label: 'Día 9', created_at: new Date('2026-12-09T10:00:00Z') });
+    });
+
+    const labels = (res) => res.body.items.map((i) => i.entity_label);
+
+    it('from incluye ese instante y to lo excluye', async () => {
+      expect(labels(await list('?from=2026-12-08T00:00:00Z'))).toEqual(['Día 9', 'Día 8']);
+      expect(labels(await list('?to=2026-12-08T10:00:00Z'))).toEqual(['Día 7']);
+      expect(labels(await list('?from=2026-12-08T00:00:00Z&to=2026-12-09T00:00:00Z'))).toEqual([
+        'Día 8',
+      ]);
+    });
+
+    it('acepta el desfase horario de quien consulta', async () => {
+      // Medianoche del 8 en México (UTC-6) son las 06:00 UTC: el del día 7 a las 20:00 UTC queda
+      // fuera y el del 8 a las 10:00 UTC, dentro.
+      expect(
+        labels(await list('?from=2026-12-08T00:00:00-06:00&to=2026-12-09T00:00:00-06:00')),
+      ).toEqual(['Día 8']);
+    });
+
+    it('rechaza fechas no válidas o un intervalo al revés', async () => {
+      expect((await list('?from=ayer')).status).toBe(400);
+      const res = await list('?from=2026-12-09T00:00:00Z&to=2026-12-08T00:00:00Z');
+      expect(res.status).toBe(400);
+      expect(res.body.error.details[0]).toMatchObject({ field: 'to' });
+    });
   });
 
   it('solo para administradores', async () => {

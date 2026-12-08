@@ -5,6 +5,9 @@ import { toJSONOptions } from '../utils/toJSON.js';
 export const AUDIT_ACTIONS = ['create', 'update', 'delete', 'status_change', 'role_change'];
 export const AUDIT_ENTITY_TYPES = ['book', 'store', 'store_book', 'user', 'reservation'];
 
+/** Valor del filtro `store` de GET /auditLogs que reúne los establecimientos que ya no existen. */
+export const DELETED_STORES = 'deleted';
+
 const auditLogSchema = new mongoose.Schema(
   {
     user_id: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
