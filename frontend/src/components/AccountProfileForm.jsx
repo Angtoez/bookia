@@ -78,7 +78,7 @@ export function AccountProfileForm({ account }) {
             {saving && <ButtonSpinner />}
             Guardar
           </button>
-          <p role="status" className="text-sm font-medium text-primary-800">
+          <p role="status" className="text-sm font-medium text-accent-strong">
             {saved ? 'Nombre guardado' : ''}
           </p>
         </div>

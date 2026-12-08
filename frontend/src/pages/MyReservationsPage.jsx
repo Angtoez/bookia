@@ -73,7 +73,7 @@ export function MyReservationsPage() {
   else if (!data) content = <Spinner label="Cargando tus reservas…" />;
   else if (items.length === 0) {
     content = (
-      <div className="space-y-3 rounded-xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center text-stone-700">
+      <div className="space-y-3 rounded-xl border border-dashed border-stone-300 bg-surface px-6 py-10 text-center text-stone-700">
         <p>
           {params.status
             ? 'No tienes reservas en este estado.'
@@ -81,7 +81,7 @@ export function MyReservationsPage() {
         </p>
         <Link
           to="/"
-          className="inline-block font-medium text-primary-800 underline underline-offset-2"
+          className="inline-block font-medium text-accent-strong underline underline-offset-2"
         >
           Ir al catálogo
         </Link>
@@ -94,7 +94,7 @@ export function MyReservationsPage() {
           {items.map((reservation) => (
             <li
               key={reservation.id}
-              className="flex flex-col gap-3 rounded-xl border border-stone-200 bg-white p-4 sm:flex-row sm:items-start sm:justify-between"
+              className="flex flex-col gap-3 rounded-xl border border-stone-200 bg-surface p-4 sm:flex-row sm:items-start sm:justify-between"
             >
               <div className="space-y-1 text-sm text-stone-700">
                 <div className="flex flex-wrap items-center gap-2">
@@ -122,7 +122,7 @@ export function MyReservationsPage() {
                     setCancelling({ reservation });
                   }}
                   aria-label={`Cancelar la reserva de «${reservation.book_title}»`}
-                  className="self-start rounded-md border border-red-300 px-3 py-1.5 text-sm font-medium text-red-800 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                  className="self-start rounded-md border border-danger-line px-3 py-1.5 text-sm font-medium text-danger hover:bg-danger-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger"
                 >
                   Cancelar
                 </button>
@@ -151,7 +151,7 @@ export function MyReservationsPage() {
             id={filterId}
             value={params.status}
             onChange={(event) => setParams({ status: event.target.value })}
-            className="block rounded-md border border-stone-300 bg-white px-3 py-2 text-base shadow-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-700"
+            className="block rounded-md border border-stone-300 bg-surface px-3 py-2 text-base shadow-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
           >
             <option value="">Todos</option>
             {RESERVATION_STATUSES.map((status) => (

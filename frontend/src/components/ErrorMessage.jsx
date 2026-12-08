@@ -5,14 +5,14 @@ export function ErrorMessage({ error, onRetry }) {
   return (
     <div
       role="alert"
-      className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger"
     >
       <p>{message || 'Ha ocurrido un error inesperado'}</p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="rounded-md border border-red-300 bg-white px-3 py-1 font-medium hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+          className="rounded-md border border-danger-line bg-surface px-3 py-1 font-medium hover:bg-danger-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger"
         >
           Reintentar
         </button>

@@ -7,7 +7,7 @@ function Availability({ store }) {
   const soldOut = store.is_sold_out;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-sm font-medium ${soldOut ? 'text-stone-500' : 'text-emerald-800'}`}
+      className={`inline-flex items-center gap-1.5 text-sm font-medium ${soldOut ? 'text-stone-500' : 'text-success'}`}
     >
       <span
         aria-hidden="true"
@@ -51,12 +51,12 @@ export function BookAvailabilityBox({ stores, currency, notice, renderActions })
   return (
     <section
       aria-labelledby="donde-encontrarlo"
-      className="rounded-xl border border-stone-200 bg-white shadow-sm"
+      className="rounded-xl border border-stone-200 bg-surface shadow-sm"
     >
       <div className="space-y-3 border-b border-stone-200 p-5">
         <h2
           id="donde-encontrarlo"
-          className="font-sans text-xs font-bold tracking-wider text-primary-700 uppercase"
+          className="font-sans text-xs font-bold tracking-wider text-accent uppercase"
         >
           Dónde encontrarlo
         </h2>
@@ -77,7 +77,7 @@ export function BookAvailabilityBox({ stores, currency, notice, renderActions })
               </div>
               {renderActions?.(store)}
               <details className="group text-sm text-stone-700">
-                <summary className="cursor-pointer list-none rounded-sm font-medium text-primary-700 select-none hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 [&::-webkit-details-marker]:hidden">
+                <summary className="cursor-pointer list-none rounded-sm font-medium text-accent select-none hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
                   <span
                     aria-hidden="true"
                     className="mr-1 inline-block transition-transform group-open:rotate-90"
@@ -101,7 +101,7 @@ export function BookAvailabilityBox({ stores, currency, notice, renderActions })
                       <dd>
                         <a
                           href={`tel:${store.phone.replace(/\s+/g, '')}`}
-                          className="text-primary-800 underline underline-offset-2 hover:text-primary-900"
+                          className="text-accent-strong underline underline-offset-2 hover:text-accent-strong"
                         >
                           {store.phone}
                         </a>

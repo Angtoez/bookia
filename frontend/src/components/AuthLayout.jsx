@@ -11,7 +11,7 @@ const FAN = ['-rotate-6 translate-y-2', 'z-10 -mx-4 scale-110 lg:-mx-6', 'rotate
 export function AuthLayout({ title, subtitle, panelTitle, panelText, covers, children }) {
   return (
     <section className="mx-auto max-w-5xl py-4 lg:py-10">
-      <div className="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-stone-200 lg:grid lg:grid-cols-[1fr_1.1fr]">
+      <div className="overflow-hidden rounded-2xl bg-surface shadow-lg ring-1 ring-stone-200 lg:grid lg:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col items-center justify-center gap-8 bg-linear-to-br from-primary-950 via-primary-900 to-primary-700 px-6 pt-6 pb-10 text-white lg:px-10 lg:py-14">
           <div className="flex items-end justify-center">
             {covers.map((isbn, i) => (
@@ -28,7 +28,7 @@ export function AuthLayout({ title, subtitle, panelTitle, panelText, covers, chi
             <p className="mt-3 text-primary-100">{panelText}</p>
           </div>
         </div>
-        <div className="relative -mt-4 rounded-t-2xl bg-white px-6 py-8 sm:px-10 lg:mt-0 lg:rounded-none lg:py-14">
+        <div className="relative -mt-4 rounded-t-2xl bg-surface px-6 py-8 sm:px-10 lg:mt-0 lg:rounded-none lg:py-14">
           <div className="mx-auto max-w-sm">
             <h1 className="font-serif text-3xl font-semibold text-stone-900">{title}</h1>
             <p className="mt-2 text-stone-600">{subtitle}</p>

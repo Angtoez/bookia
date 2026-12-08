@@ -7,7 +7,7 @@ import { listGenres } from '../services/configService.js';
 import { applyParamChanges } from '../utils/searchParams.js';
 
 const CHIP =
-  'inline-block rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap ring-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700';
+  'inline-block rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap ring-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 export function GenreChips() {
   const [searchParams] = useSearchParams();
@@ -35,7 +35,7 @@ export function GenreChips() {
                 className={`${CHIP} ${
                   active
                     ? 'bg-primary-700 text-white ring-primary-700'
-                    : 'bg-white text-stone-700 ring-stone-300 hover:bg-primary-50 hover:text-primary-800 hover:ring-primary-300'
+                    : 'bg-surface text-stone-700 ring-stone-300 hover:bg-accent-soft hover:text-accent-strong hover:ring-accent-line'
                 }`}
               >
                 {genre.name}

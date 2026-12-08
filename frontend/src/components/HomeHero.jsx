@@ -111,7 +111,7 @@ export function HomeHero() {
               <p className="max-w-md text-base text-white/85">{slide.text}</p>
               <a
                 href={slide.cta.href}
-                className="mt-2 inline-block rounded-md bg-amber-400 px-5 py-2.5 text-sm font-bold text-stone-900 shadow-md transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="mt-2 inline-block rounded-md bg-amber-400 px-5 py-2.5 text-sm font-bold text-amber-950 shadow-md transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {slide.cta.label}
               </a>

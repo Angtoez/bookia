@@ -15,7 +15,7 @@ export function AccountDataDownload() {
         a otro servicio. No incluye tu contraseña. Más información en la{' '}
         <Link
           to="/privacidad"
-          className="font-medium text-primary-800 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+          className="font-medium text-accent-strong underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           política de privacidad
         </Link>

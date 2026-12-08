@@ -162,7 +162,7 @@ export function RegisterPage() {
             to="/privacidad"
             target="_blank"
             rel="noopener"
-            className="font-medium text-primary-800 underline underline-offset-2"
+            className="font-medium text-accent-strong underline underline-offset-2"
           >
             política de privacidad
             <span className="sr-only"> (se abre en otra pestaña)</span>
@@ -172,7 +172,7 @@ export function RegisterPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center gap-2 rounded-md bg-primary-700 px-4 py-2.5 font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-md bg-primary-700 px-4 py-2.5 font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
         >
           {submitting && <ButtonSpinner />}
           {submitting ? 'Creando la cuenta…' : 'Crear cuenta'}
@@ -180,7 +180,10 @@ export function RegisterPage() {
       </form>
       <p className="border-t border-stone-200 pt-6 text-center text-sm text-stone-700">
         ¿Ya tienes cuenta?{' '}
-        <Link to={loginHref} className="font-medium text-primary-800 underline underline-offset-2">
+        <Link
+          to={loginHref}
+          className="font-medium text-accent-strong underline underline-offset-2"
+        >
           Inicia sesión
         </Link>
       </p>

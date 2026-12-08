@@ -5,7 +5,7 @@ const BLOCK = 'rounded bg-stone-200 motion-safe:animate-pulse';
 
 function BookCardSkeleton() {
   return (
-    <div className="flex h-full gap-4 rounded-xl border border-stone-200 bg-white p-4 shadow-xs">
+    <div className="flex h-full gap-4 rounded-xl border border-stone-200 bg-surface p-4 shadow-xs">
       <div className={`aspect-[2/3] w-20 shrink-0 ${BLOCK}`} />
       <div className="flex flex-1 flex-col gap-2 pt-2">
         <div className={`h-3 w-16 ${BLOCK}`} />

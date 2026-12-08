@@ -104,14 +104,14 @@ export function AdminUsersPage() {
   else if (!data) content = <Spinner label="Cargando los usuarios…" />;
   else if (data.items.length === 0) {
     content = (
-      <p className="rounded-xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center text-stone-700">
+      <p className="rounded-xl border border-dashed border-stone-300 bg-surface px-6 py-10 text-center text-stone-700">
         No hay usuarios que coincidan con la búsqueda.
       </p>
     );
   } else {
     content = (
       <>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-surface">
           <table aria-busy={loading} className="w-full min-w-[52rem] text-left text-sm">
             <caption className="sr-only">Usuarios</caption>
             <thead className="bg-stone-100 text-xs tracking-wide text-stone-600 uppercase">
@@ -156,7 +156,7 @@ export function AdminUsersPage() {
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                           user.status === 'active'
-                            ? 'bg-emerald-100 text-emerald-900'
+                            ? 'bg-success-soft text-success'
                             : 'bg-stone-200 text-stone-800'
                         }`}
                       >
@@ -172,7 +172,7 @@ export function AdminUsersPage() {
                           type="button"
                           onClick={() => ask(user, 'role')}
                           aria-label={`${role.label}: ${user.name}`}
-                          className={`${ACTION} border-stone-300 text-stone-800 hover:bg-stone-100 focus-visible:outline-primary-700`}
+                          className={`${ACTION} border-stone-300 text-stone-800 hover:bg-stone-100 focus-visible:outline-accent`}
                         >
                           {role.label}
                         </button>
@@ -182,8 +182,8 @@ export function AdminUsersPage() {
                           aria-label={`${status.label}: ${user.name}`}
                           className={`${ACTION} ${
                             status.danger
-                              ? 'border-red-300 text-red-800 hover:bg-red-50 focus-visible:outline-red-700'
-                              : 'border-primary-700 text-primary-900 hover:bg-primary-50 focus-visible:outline-primary-700'
+                              ? 'border-danger-line text-danger hover:bg-danger-soft focus-visible:outline-danger'
+                              : 'border-accent text-accent-strong hover:bg-accent-soft focus-visible:outline-accent'
                           }`}
                         >
                           {status.label}

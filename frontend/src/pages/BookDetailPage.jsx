@@ -21,7 +21,7 @@ import { formatPrice } from '../utils/formatPrice.js';
 import { NotFoundPage } from './NotFoundPage.jsx';
 
 const LINK =
-  'rounded-sm hover:text-primary-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700';
+  'rounded-sm hover:text-accent-strong hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 // Áreas de la rejilla: en móvil, una columna (disponibilidad tras el título); en sm, portada y
 // título lado a lado; en lg, tres columnas con la caja ocupando toda la altura a la derecha.
@@ -53,7 +53,7 @@ function Breadcrumbs({ book, backTo }) {
         </li>
       </ol>
       {backTo !== '/' && (
-        <Link to={backTo} className={`font-medium text-primary-800 ${LINK}`}>
+        <Link to={backTo} className={`font-medium text-accent-strong ${LINK}`}>
           ← Volver a los resultados
         </Link>
       )}
@@ -84,7 +84,7 @@ function Detail({ term, children }) {
   );
 }
 
-const SECTION_TITLE = 'font-sans text-xs font-bold tracking-wider text-primary-700 uppercase';
+const SECTION_TITLE = 'font-sans text-xs font-bold tracking-wider text-accent uppercase';
 
 export function BookDetailPage() {
   const { id } = useParams();
@@ -129,7 +129,7 @@ export function BookDetailPage() {
 
           <header className="space-y-2 [grid-area:head]">
             {book.genre && (
-              <p className="text-sm font-semibold tracking-wide text-primary-700 uppercase">
+              <p className="text-sm font-semibold tracking-wide text-accent uppercase">
                 {book.genre.name}
               </p>
             )}

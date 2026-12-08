@@ -13,7 +13,7 @@ import { plural } from '../utils/plural.js';
 function Availability({ count }) {
   if (count > 0) {
     return (
-      <p className="mt-2 text-sm font-medium text-emerald-800">
+      <p className="mt-2 text-sm font-medium text-success">
         Disponible en {plural(count, 'establecimiento')}
       </p>
     );
@@ -42,11 +42,11 @@ export function MyFavoritesPage() {
   else if (!data) content = <BookGridSkeleton label="Cargando tus favoritos…" />;
   else if (data.items.length === 0) {
     content = (
-      <div className="space-y-3 rounded-xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center text-stone-700">
+      <div className="space-y-3 rounded-xl border border-dashed border-stone-300 bg-surface px-6 py-10 text-center text-stone-700">
         <p>Todavía no has guardado ningún libro. Pulsa el corazón de un libro para añadirlo.</p>
         <Link
           to="/"
-          className="inline-block font-medium text-primary-800 underline underline-offset-2"
+          className="inline-block font-medium text-accent-strong underline underline-offset-2"
         >
           Ir al catálogo
         </Link>

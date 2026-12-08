@@ -12,8 +12,8 @@ import { applyParamChanges } from '../utils/searchParams.js';
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2';
 
 const itemClass = (active) =>
-  `block rounded-md px-3 py-2 text-sm font-semibold ${FOCUS} focus-visible:outline-primary-700 ${
-    active ? 'bg-primary-50 text-primary-800' : 'text-stone-800 hover:bg-stone-100'
+  `block rounded-md px-3 py-2 text-sm font-semibold ${FOCUS} focus-visible:outline-accent ${
+    active ? 'bg-accent-soft text-accent-strong' : 'text-stone-800 hover:bg-stone-100'
   }`;
 
 const linkClass = ({ isActive }) => itemClass(isActive);
@@ -41,7 +41,7 @@ function Section({ title, children }) {
     <div className="space-y-1">
       {/* Encabezados en el color de la marca, pequeños y espaciados: distinguen las secciones sin
           competir con los enlaces, que van en negrita. */}
-      <h3 className="px-3 pt-4 pb-1 text-xs font-bold tracking-wider text-primary-700 uppercase">
+      <h3 className="px-3 pt-4 pb-1 text-xs font-bold tracking-wider text-accent uppercase">
         {title}
       </h3>
       {children}
@@ -62,7 +62,7 @@ function GenreLinks() {
     return search ? `/?${search}` : '/';
   };
 
-  if (error) return <p className="px-3 text-sm text-red-700">No se pudieron cargar los géneros</p>;
+  if (error) return <p className="px-3 text-sm text-danger">No se pudieron cargar los géneros</p>;
   return (
     <ul className="space-y-0.5">
       {[{ slug: '', name: 'Todos' }, ...(genres ?? [])].map((genre) => {
@@ -145,7 +145,7 @@ export function NavBar() {
         aria-labelledby={titleId}
         onCancel={handleCancel}
         onClick={handleClick}
-        className="fixed inset-y-0 left-0 m-0 h-full max-h-full w-80 max-w-[85vw] bg-white p-0 text-stone-900 shadow-xl backdrop:bg-stone-900/50"
+        className="fixed inset-y-0 left-0 m-0 h-full max-h-full w-80 max-w-[85vw] bg-surface p-0 text-stone-900 shadow-xl backdrop:bg-black/60"
       >
         {open && (
           <div className="flex h-full flex-col">
@@ -156,7 +156,7 @@ export function NavBar() {
               <button
                 type="button"
                 onClick={close}
-                className={`rounded-md p-2 text-stone-600 hover:bg-stone-100 ${FOCUS} focus-visible:outline-primary-700`}
+                className={`rounded-md p-2 text-stone-600 hover:bg-stone-100 ${FOCUS} focus-visible:outline-accent`}
               >
                 <Icon path={CLOSE} className="size-5" />
                 <span className="sr-only">Cerrar menú</span>

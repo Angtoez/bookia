@@ -79,14 +79,14 @@ export function StoreInventoryPage() {
   else if (!data) content = <Spinner label="Cargando el inventario…" />;
   else if (data.items.length === 0) {
     content = (
-      <p className="rounded-xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center text-stone-700">
+      <p className="rounded-xl border border-dashed border-stone-300 bg-surface px-6 py-10 text-center text-stone-700">
         Este establecimiento todavía no tiene libros.
       </p>
     );
   } else {
     content = (
       <>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-surface">
           <table aria-busy={loading} className="w-full min-w-[52rem] text-sm">
             <caption className="sr-only">Inventario de {store?.name}</caption>
             <thead className="bg-stone-100 text-xs tracking-wide text-stone-600 uppercase">
@@ -142,7 +142,7 @@ export function StoreInventoryPage() {
     <section className="space-y-6">
       <Link
         to="/admin/stores"
-        className="inline-block rounded-sm text-sm font-medium text-primary-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+        className="inline-block rounded-sm text-sm font-medium text-accent-strong hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         ← Volver a establecimientos
       </Link>
@@ -160,7 +160,7 @@ export function StoreInventoryPage() {
               setNotice(null);
               setAdding(true);
             }}
-            className="rounded-md bg-primary-700 px-4 py-2 text-sm font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+            className="rounded-md bg-primary-700 px-4 py-2 text-sm font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Añadir libro
           </button>

@@ -72,14 +72,14 @@ export function AdminBooksPage() {
   else if (!data) content = <Spinner label="Cargando los libros…" />;
   else if (data.items.length === 0) {
     content = (
-      <p className="rounded-xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center text-stone-700">
+      <p className="rounded-xl border border-dashed border-stone-300 bg-surface px-6 py-10 text-center text-stone-700">
         {q ? 'No hay libros que coincidan con la búsqueda.' : 'Todavía no hay libros.'}
       </p>
     );
   } else {
     content = (
       <>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-surface">
           <table aria-busy={loading} className="w-full min-w-[40rem] text-left text-sm">
             <caption className="sr-only">Libros del catálogo</caption>
             <thead className="bg-stone-100 text-xs tracking-wide text-stone-600 uppercase">
@@ -119,7 +119,7 @@ export function AdminBooksPage() {
                       <Link
                         to={`/admin/books/${book.id}/edit`}
                         aria-label={`Editar «${book.title}»`}
-                        className={`${ACTION} border border-stone-300 text-stone-800 hover:bg-stone-100 focus-visible:outline-primary-700`}
+                        className={`${ACTION} border border-stone-300 text-stone-800 hover:bg-stone-100 focus-visible:outline-accent`}
                       >
                         Editar
                       </Link>
@@ -128,7 +128,7 @@ export function AdminBooksPage() {
                         onClick={() => askDelete(book)}
                         disabled={pending?.item.id === book.id}
                         aria-label={`Eliminar «${book.title}»`}
-                        className={`${ACTION} border border-red-300 text-red-800 hover:bg-red-50 focus-visible:outline-red-700`}
+                        className={`${ACTION} border border-danger-line text-danger hover:bg-danger-soft focus-visible:outline-danger`}
                       >
                         Eliminar
                       </button>
@@ -150,7 +150,7 @@ export function AdminBooksPage() {
         <h1 className="text-2xl font-bold text-stone-900">Libros</h1>
         <Link
           to="/admin/books/new"
-          className="rounded-md bg-primary-700 px-4 py-2 text-sm font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+          className="rounded-md bg-primary-700 px-4 py-2 text-sm font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           Nuevo libro
         </Link>

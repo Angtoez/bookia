@@ -6,7 +6,7 @@ import { useFavoriteToggle } from '../hooks/useFavorites.js';
 import { loginPathFor } from '../utils/safeNext.js';
 
 const BASE =
-  'relative z-10 inline-flex size-10 items-center justify-center rounded-full border bg-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700';
+  'relative z-10 inline-flex size-10 items-center justify-center rounded-full border bg-surface shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 function HeartIcon({ filled }) {
   return (
@@ -25,7 +25,7 @@ function HeartIcon({ filled }) {
 
 // Con texto (en el detalle): un botón ancho en lugar del corazón redondo.
 const LABELED =
-  'relative z-10 inline-flex w-full items-center justify-center gap-2 rounded-md border bg-white px-3 py-2 text-sm font-semibold text-stone-800 shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700';
+  'relative z-10 inline-flex w-full items-center justify-center gap-2 rounded-md border bg-surface px-3 py-2 text-sm font-semibold text-stone-800 shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 /**
  * @param {{book: {id: string, title: string, is_favorite?: boolean},
@@ -77,7 +77,7 @@ export function FavoriteButton({ book, onChange, withLabel = false }) {
         )}
       </button>
       {error && (
-        <span role="alert" className="max-w-48 text-right text-xs text-red-700">
+        <span role="alert" className="max-w-48 text-right text-xs text-danger">
           {error.message}
         </span>
       )}

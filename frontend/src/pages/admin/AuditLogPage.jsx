@@ -27,11 +27,11 @@ function ChangeList({ log }) {
           <dt className="font-mono text-xs text-stone-600">{field}</dt>
           <dd className="break-words text-stone-900">
             {log.before && (
-              <span className="text-red-800 line-through">{formatAuditValue(before)}</span>
+              <span className="text-danger line-through">{formatAuditValue(before)}</span>
             )}
             {log.before && log.after && <span aria-hidden="true"> → </span>}
             {log.before && log.after && <span className="sr-only"> pasa a </span>}
-            {log.after && <span className="text-emerald-800">{formatAuditValue(after)}</span>}
+            {log.after && <span className="text-success">{formatAuditValue(after)}</span>}
           </dd>
         </Fragment>
       ))}
@@ -70,14 +70,14 @@ export function AuditLogPage() {
   else if (!data) content = <Spinner label="Cargando la auditoría…" />;
   else if (data.items.length === 0) {
     content = (
-      <p className="rounded-xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center text-stone-700">
+      <p className="rounded-xl border border-dashed border-stone-300 bg-surface px-6 py-10 text-center text-stone-700">
         No hay entradas de auditoría con este filtro.
       </p>
     );
   } else {
     content = (
       <>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-surface">
           <table aria-busy={loading} className="w-full min-w-[48rem] text-left text-sm">
             <caption className="sr-only">Entradas de auditoría</caption>
             <thead className="bg-stone-100 text-xs tracking-wide text-stone-600 uppercase">
@@ -135,7 +135,7 @@ export function AuditLogPage() {
                           aria-expanded={open}
                           aria-controls={detailId}
                           aria-label={`${open ? 'Ocultar' : 'Ver'} cambios: ${auditActionLabel(log.action)} de «${log.entity_label}»`}
-                          className="rounded-md border border-stone-300 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-stone-800 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+                          className="rounded-md border border-stone-300 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-stone-800 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           {open ? 'Ocultar' : 'Ver cambios'}
                         </button>
@@ -178,7 +178,7 @@ export function AuditLogPage() {
             id={filterId}
             value={entityType}
             onChange={(event) => setParams({ entity_type: event.target.value })}
-            className="block rounded-md border border-stone-300 bg-white px-3 py-2 text-base shadow-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-700"
+            className="block rounded-md border border-stone-300 bg-surface px-3 py-2 text-base shadow-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
           >
             <option value="">Todos</option>
             {ENTITY_TYPES.map((type) => (
