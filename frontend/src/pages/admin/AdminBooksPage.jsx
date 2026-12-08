@@ -79,7 +79,7 @@ export function AdminBooksPage() {
   } else {
     content = (
       <>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-surface">
+        <div className="relative overflow-x-auto rounded-xl border border-stone-200 bg-surface">
           <table aria-busy={loading} className="w-full min-w-[40rem] text-left text-sm">
             <caption className="sr-only">Libros del catálogo</caption>
             <thead className="bg-stone-100 text-xs tracking-wide text-stone-600 uppercase">

@@ -86,7 +86,7 @@ export function StoreInventoryPage() {
   } else {
     content = (
       <>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-surface">
+        <div className="relative overflow-x-auto rounded-xl border border-stone-200 bg-surface">
           <table aria-busy={loading} className="w-full min-w-[52rem] text-sm">
             <caption className="sr-only">Inventario de {store?.name}</caption>
             <thead className="bg-stone-100 text-xs tracking-wide text-stone-600 uppercase">
