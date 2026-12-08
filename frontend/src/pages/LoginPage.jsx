@@ -88,7 +88,7 @@ export function LoginPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center gap-2 rounded-md bg-primary-700 px-4 py-2.5 font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-md bg-primary-700 px-4 py-2.5 font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
         >
           {submitting && <ButtonSpinner />}
           {submitting ? 'Entrando…' : 'Entrar'}
@@ -98,7 +98,7 @@ export function LoginPage() {
         ¿No tienes cuenta?{' '}
         <Link
           to={searchParams.get('next') ? `/register?next=${encodeURIComponent(next)}` : '/register'}
-          className="font-medium text-primary-800 underline underline-offset-2"
+          className="font-medium text-accent-strong underline underline-offset-2"
         >
           Crea una
         </Link>

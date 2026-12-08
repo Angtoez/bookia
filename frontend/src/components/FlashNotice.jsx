@@ -13,14 +13,14 @@ export function FlashNotice() {
     navigate(`${location.pathname}${location.search}`, { replace: true, state: null });
 
   return (
-    <div role="status" className="border-b border-primary-200 bg-primary-50 text-primary-900">
+    <div role="status" className="border-b border-accent-line bg-accent-soft text-accent-strong">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 text-sm">
         <p className="font-medium">{notice}</p>
         <button
           type="button"
           onClick={dismiss}
           aria-label="Cerrar el aviso"
-          className="rounded-md px-2 py-1 font-medium text-primary-800 hover:bg-primary-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+          className="rounded-md px-2 py-1 font-medium text-accent-strong hover:bg-accent-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           Cerrar
         </button>

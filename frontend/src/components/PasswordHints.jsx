@@ -9,10 +9,7 @@ export function PasswordChecklist({ password }) {
       {PASSWORD_RULES.map((rule) => {
         const ok = rule.test(password);
         return (
-          <li
-            key={rule.label}
-            className={`flex items-center gap-1.5 ${ok ? 'text-emerald-700' : ''}`}
-          >
+          <li key={rule.label} className={`flex items-center gap-1.5 ${ok ? 'text-success' : ''}`}>
             <span aria-hidden="true" className="w-3 text-center">
               {ok ? '✓' : '○'}
             </span>
@@ -29,7 +26,7 @@ export function PasswordChecklist({ password }) {
 export function ConfirmHint({ password, confirm }) {
   const matches = confirm === password;
   return (
-    <span role="status" className={matches ? 'text-emerald-700' : ''}>
+    <span role="status" className={matches ? 'text-success' : ''}>
       <span aria-hidden="true">{matches ? '✓ ' : '○ '}</span>
       {matches ? 'Las contraseñas coinciden' : 'Aún no coinciden'}
     </span>

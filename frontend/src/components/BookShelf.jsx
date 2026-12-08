@@ -19,7 +19,7 @@ function ArrowButton({ direction, disabled, controls, onClick }) {
       aria-controls={controls}
       disabled={disabled}
       onClick={onClick}
-      className={`absolute top-[38%] z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white text-primary-700 shadow-md ring-1 ring-stone-200 transition hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:pointer-events-none disabled:opacity-0 sm:grid ${side}`}
+      className={`absolute top-[38%] z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-surface text-accent shadow-md ring-1 ring-stone-200 transition hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-0 sm:grid ${side}`}
     >
       <svg
         viewBox="0 0 24 24"
@@ -41,7 +41,7 @@ function ShelfCard({ book, badge, meta, currency }) {
   return (
     <Link
       to={`/books/${book.id}`}
-      className="group flex h-full flex-col rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700"
+      className="group flex h-full flex-col rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       <div className="relative pt-5">
         {badge && (
@@ -53,10 +53,10 @@ function ShelfCard({ book, badge, meta, currency }) {
           <BookCover book={book} size="fill" />
         </div>
       </div>
-      <h3 className="mt-3 line-clamp-2 text-[0.95rem] leading-snug font-bold text-stone-900 group-hover:text-primary-700">
+      <h3 className="mt-3 line-clamp-2 text-[0.95rem] leading-snug font-bold text-stone-900 group-hover:text-accent">
         {book.title}
       </h3>
-      <p className="mt-1 truncate text-sm text-primary-700">{book.author}</p>
+      <p className="mt-1 truncate text-sm text-accent">{book.author}</p>
       {meta && <div className="mt-1 text-sm text-stone-600">{meta}</div>}
       {book.price_cents != null && (
         <p className="mt-auto pt-2 text-sm font-semibold text-stone-900">
@@ -144,7 +144,7 @@ export function BookShelf({ id, title, tagline, subtitle, tone = 'white', items,
     <section
       id={id}
       aria-labelledby={titleId}
-      className={`mx-[calc(50%-50vw)] scroll-mt-20 py-10 sm:py-12 ${tone === 'muted' ? 'bg-stone-100' : 'bg-white'}`}
+      className={`mx-[calc(50%-50vw)] scroll-mt-20 py-10 sm:py-12 ${tone === 'muted' ? 'bg-stone-100' : 'bg-surface'}`}
     >
       <div className="mx-auto max-w-6xl px-4">
         <div className="mx-auto max-w-3xl text-center">
@@ -155,7 +155,7 @@ export function BookShelf({ id, title, tagline, subtitle, tone = 'white', items,
             {title}
           </h2>
           {tagline && (
-            <p className="mt-1 text-sm font-semibold text-primary-700 sm:text-base">{tagline}</p>
+            <p className="mt-1 text-sm font-semibold text-accent sm:text-base">{tagline}</p>
           )}
           {subtitle && <p className="mt-2 text-stone-600">{subtitle}</p>}
         </div>
@@ -206,7 +206,7 @@ export function BookShelf({ id, title, tagline, subtitle, tone = 'white', items,
                 aria-controls={trackId}
                 aria-current={i === view.page ? 'true' : undefined}
                 onClick={() => scrollTo(pageLeft(i))}
-                className="grid size-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-primary-700"
+                className="grid size-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-accent"
               >
                 <span
                   className={`block rounded-full transition-all ${
@@ -230,7 +230,7 @@ export function ShelfAction({ to, children }) {
   return (
     <Link
       to={to}
-      className="rounded-md bg-primary-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+      className="rounded-md bg-primary-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {children}
     </Link>

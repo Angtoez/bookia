@@ -127,11 +127,11 @@ export function NavSearch() {
             onChange={(event) => setText(event.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Busca por título o autor"
-            className="w-full rounded-full bg-white py-2 pr-4 pl-10 text-sm text-stone-900 shadow-sm placeholder:text-stone-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="w-full rounded-full bg-surface py-2 pr-4 pl-10 text-sm text-stone-900 shadow-sm placeholder:text-stone-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           />
           <button
             type="submit"
-            className="absolute inset-y-0 left-0 flex items-center rounded-l-full pr-1 pl-3 text-stone-500 hover:text-primary-700"
+            className="absolute inset-y-0 left-0 flex items-center rounded-l-full pr-1 pl-3 text-stone-500 hover:text-accent"
           >
             <SearchIcon className="size-5" />
             <span className="sr-only">Buscar</span>

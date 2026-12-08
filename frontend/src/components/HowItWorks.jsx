@@ -14,8 +14,8 @@ const days = (n) => (n === 1 ? '1 día' : `${n} días`);
 
 function Step({ number, icon, title, children }) {
   return (
-    <li className="flex gap-4 rounded-xl bg-white p-5 shadow-xs ring-1 ring-stone-200 sm:flex-col sm:items-center sm:text-center">
-      <span className="relative grid size-12 shrink-0 place-items-center rounded-full bg-primary-50 text-primary-700">
+    <li className="flex gap-4 rounded-xl bg-surface p-5 shadow-xs ring-1 ring-stone-200 sm:flex-col sm:items-center sm:text-center">
+      <span className="relative grid size-12 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
@@ -28,7 +28,7 @@ function Step({ number, icon, title, children }) {
         </svg>
         <span
           aria-hidden="true"
-          className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-amber-400 text-xs font-bold text-stone-900"
+          className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-amber-400 text-xs font-bold text-amber-950"
         >
           {number}
         </span>

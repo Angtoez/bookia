@@ -2,10 +2,10 @@
 import { reservationStatusLabel } from '../utils/reservationStatusLabel.js';
 
 const TONES = {
-  pending: 'bg-amber-100 text-amber-900',
+  pending: 'bg-warning-soft text-warning',
   ready: 'bg-sky-100 text-sky-900',
-  picked_up: 'bg-emerald-100 text-emerald-900',
-  cancelled: 'bg-red-100 text-red-900',
+  picked_up: 'bg-success-soft text-success',
+  cancelled: 'bg-danger-soft text-danger',
   expired: 'bg-stone-200 text-stone-800',
 };
 

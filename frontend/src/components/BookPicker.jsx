@@ -44,13 +44,13 @@ export function BookPicker({ onSelect, excludedIds = new Set() }) {
         value={text}
         maxLength={100}
         onChange={(event) => setText(event.target.value)}
-        className="block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-base shadow-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-700"
+        className="block w-full rounded-md border border-stone-300 bg-surface px-3 py-2 text-base shadow-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
       />
       <p aria-live="polite" className="text-xs text-stone-600">
         {error ? error.message : status}
       </p>
       {results.length > 0 && (
-        <ul className="divide-y divide-stone-200 rounded-md border border-stone-200 bg-white">
+        <ul className="divide-y divide-stone-200 rounded-md border border-stone-200 bg-surface">
           {results.map((book) => {
             const excluded = excludedIds.has(book.id);
             return (
@@ -59,7 +59,7 @@ export function BookPicker({ onSelect, excludedIds = new Set() }) {
                   type="button"
                   onClick={() => onSelect(book)}
                   disabled={excluded}
-                  className="flex w-full flex-wrap items-baseline justify-between gap-x-3 px-3 py-2 text-left text-sm hover:bg-primary-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex w-full flex-wrap items-baseline justify-between gap-x-3 px-3 py-2 text-left text-sm hover:bg-accent-soft focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <span>
                     <span className="font-medium text-stone-900">{book.title}</span>

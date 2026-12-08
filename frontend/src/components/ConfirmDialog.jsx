@@ -46,8 +46,8 @@ export function ConfirmDialog({
 
   const confirmTone =
     tone === 'danger'
-      ? 'bg-red-700 text-white hover:bg-red-800 focus-visible:outline-red-700'
-      : 'bg-primary-700 text-white hover:bg-primary-800 focus-visible:outline-primary-700';
+      ? 'bg-red-700 text-white hover:bg-red-800 focus-visible:outline-danger'
+      : 'bg-primary-700 text-white hover:bg-primary-800 focus-visible:outline-accent';
 
   return (
     <dialog
@@ -55,7 +55,7 @@ export function ConfirmDialog({
       aria-labelledby={titleId}
       aria-describedby={children ? bodyId : undefined}
       onCancel={handleCancel}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-white p-0 shadow-xl backdrop:bg-stone-900/50"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-surface p-0 shadow-xl backdrop:bg-black/60"
     >
       {open && (
         <div className="space-y-4 p-6">
@@ -72,7 +72,7 @@ export function ConfirmDialog({
               type="button"
               onClick={onCancel}
               disabled={busy}
-              className={`${BUTTON} border border-stone-300 bg-white text-stone-800 hover:bg-stone-100 focus-visible:outline-primary-700`}
+              className={`${BUTTON} border border-stone-300 bg-surface text-stone-800 hover:bg-stone-100 focus-visible:outline-accent`}
             >
               {cancelLabel}
             </button>

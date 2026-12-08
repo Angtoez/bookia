@@ -105,7 +105,7 @@ export function ChangePasswordForm() {
           }
         />
         {general && (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="text-sm text-danger">
             {general}
           </p>
         )}
@@ -114,7 +114,7 @@ export function ChangePasswordForm() {
             {saving && <ButtonSpinner />}
             Cambiar contraseña
           </button>
-          <p role="status" className="text-sm font-medium text-primary-800">
+          <p role="status" className="text-sm font-medium text-accent-strong">
             {done ? 'Contraseña cambiada' : ''}
           </p>
         </div>

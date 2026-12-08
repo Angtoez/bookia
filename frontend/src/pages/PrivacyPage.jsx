@@ -20,7 +20,7 @@ function Owner({ field, label }) {
   const value = PRIVACY_OWNER[field];
   if (value) return <strong className="font-semibold text-stone-900">{value}</strong>;
   return (
-    <mark className="rounded bg-amber-100 px-1 font-semibold text-amber-900">
+    <mark className="rounded bg-warning-soft px-1 font-semibold text-warning">
       [Pendiente: {label}]
     </mark>
   );
@@ -43,7 +43,7 @@ function AccountLink() {
   return (
     <Link
       to="/me/account"
-      className="font-medium text-primary-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+      className="font-medium text-accent underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       Mi cuenta
     </Link>
@@ -56,7 +56,7 @@ export function PrivacyPage() {
   }, []);
 
   return (
-    <article className="mx-auto max-w-3xl space-y-8 rounded-xl bg-white p-6 text-stone-700 shadow-xs ring-1 ring-stone-200 sm:p-10">
+    <article className="mx-auto max-w-3xl space-y-8 rounded-xl bg-surface p-6 text-stone-700 shadow-xs ring-1 ring-stone-200 sm:p-10">
       <header className="space-y-2 border-b border-stone-200 pb-6">
         <h1 className="text-3xl font-bold text-stone-900">Política de privacidad</h1>
         <p className="text-sm text-stone-500">Última actualización: {PRIVACY_UPDATED}</p>
@@ -153,6 +153,11 @@ export function PrivacyPage() {
           técnica y necesaria: mantiene tu sesión iniciada durante 24 horas como máximo y se borra
           al cerrar sesión. No es accesible desde JavaScript y solo viaja por conexiones seguras.
         </p>
+        <p>
+          Si eliges el modo oscuro, tu navegador lo recuerda en su almacenamiento local, con la
+          clave <code className="text-sm">bookia-theme</code>. Esa preferencia no se envía a Bookia
+          ni está ligada a tu cuenta, y desaparece al volver al modo claro.
+        </p>
         <p>No usamos cookies de análisis, de publicidad ni de seguimiento.</p>
       </Section>
 
@@ -220,7 +225,7 @@ export function PrivacyPage() {
       <p className="border-t border-stone-200 pt-6 text-sm">
         <Link
           to="/"
-          className="font-medium text-primary-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+          className="font-medium text-accent underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           Volver al catálogo
         </Link>

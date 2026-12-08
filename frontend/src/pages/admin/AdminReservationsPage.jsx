@@ -49,7 +49,7 @@ const ACTIONS = {
 };
 
 const SELECT =
-  'block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-base shadow-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-700';
+  'block w-full rounded-md border border-stone-300 bg-surface px-3 py-2 text-base shadow-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent';
 
 // La API admite hasta 50 por página; basta para el selector de tiendas.
 const fetchStoreOptions = () => listStores({ limit: 50 });
@@ -96,14 +96,14 @@ export function AdminReservationsPage() {
   else if (!data) content = <Spinner label="Cargando las reservas…" />;
   else if (items.length === 0) {
     content = (
-      <p className="rounded-xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center text-stone-700">
+      <p className="rounded-xl border border-dashed border-stone-300 bg-surface px-6 py-10 text-center text-stone-700">
         No hay reservas con estos filtros.
       </p>
     );
   } else {
     content = (
       <>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-surface">
           <table aria-busy={loading} className="w-full min-w-[56rem] text-left text-sm">
             <caption className="sr-only">Reservas</caption>
             <thead className="bg-stone-100 text-xs tracking-wide text-stone-600 uppercase">
@@ -178,8 +178,8 @@ export function AdminReservationsPage() {
                             aria-label={`${action.label}: reserva de «${reservation.book_title}» de ${reservation.user?.name ?? DELETED_ACCOUNT}`}
                             className={`rounded-md border px-3 py-1.5 text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 ${
                               key === 'cancel'
-                                ? 'border-red-300 text-red-800 hover:bg-red-50 focus-visible:outline-red-700'
-                                : 'border-primary-700 text-primary-900 hover:bg-primary-50 focus-visible:outline-primary-700'
+                                ? 'border-danger-line text-danger hover:bg-danger-soft focus-visible:outline-danger'
+                                : 'border-accent text-accent-strong hover:bg-accent-soft focus-visible:outline-accent'
                             }`}
                           >
                             {action.label}

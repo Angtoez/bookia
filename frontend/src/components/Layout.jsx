@@ -6,6 +6,7 @@ import { FlashNotice } from './FlashNotice.jsx';
 import { NavBar } from './NavBar.jsx';
 import { NavSearch } from './NavSearch.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
+import { ThemeToggle } from './ThemeToggle.jsx';
 import { UserMenu } from './UserMenu.jsx';
 
 export function Layout({ children }) {
@@ -15,7 +16,7 @@ export function Layout({ children }) {
     <div className="flex min-h-screen flex-col overflow-x-clip">
       <a
         href="#contenido"
-        className="sr-only rounded-md bg-white px-3 py-2 text-primary-900 focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
+        className="sr-only rounded-md bg-surface px-3 py-2 text-accent-strong focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
       >
         Saltar al contenido
       </a>
@@ -36,6 +37,7 @@ export function Layout({ children }) {
           {/* En escritorio la búsqueda ocupa el centro (flex-1); en móvil es una lupa a la derecha. */}
           <div className="flex flex-1 items-center justify-end gap-1">
             <NavSearch />
+            <ThemeToggle />
             <UserMenu />
           </div>
         </div>

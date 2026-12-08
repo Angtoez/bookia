@@ -48,13 +48,13 @@ export function CatalogPage() {
     content = <BookGridSkeleton label="Cargando el catálogo…" />;
   } else if (data.items.length === 0) {
     content = (
-      <div className="space-y-4 rounded-xl border border-dashed border-stone-300 bg-white px-6 py-12 text-center">
+      <div className="space-y-4 rounded-xl border border-dashed border-stone-300 bg-surface px-6 py-12 text-center">
         <p className="text-lg font-medium text-stone-800">No hay libros que coincidan</p>
         {hasFilters && (
           <button
             type="button"
             onClick={clearFilters}
-            className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+            className="rounded-md border border-stone-300 bg-surface px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Limpiar filtros
           </button>
@@ -107,7 +107,7 @@ export function CatalogPage() {
             >
               Todos los libros
             </h2>
-            <p className="mt-1 text-sm font-semibold text-primary-700 sm:text-base">
+            <p className="mt-1 text-sm font-semibold text-accent sm:text-base">
               Explora la colección
             </p>
             <div className="mt-2 flex justify-center">{summary}</div>
@@ -133,7 +133,7 @@ export function CatalogPage() {
             <button
               type="button"
               onClick={() => setParams({ genre: '' })}
-              className="rounded-sm text-sm font-medium text-primary-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+              className="rounded-sm text-sm font-medium text-accent underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Ver todos los géneros
             </button>

@@ -15,7 +15,7 @@ export const COVER_PALETTE = [
   'bg-fuchsia-700',
 ];
 
-export const NO_GENRE_COLOR = 'bg-stone-500';
+export const NO_GENRE_COLOR = 'bg-neutral-500';
 
 // Los géneros predefinidos (backend/src/scripts/genres.js) tienen color asignado para que los
 // cercanos no coincidan; un género nuevo recibe uno de la paleta según su slug.

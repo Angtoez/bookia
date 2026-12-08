@@ -27,6 +27,6 @@ describe('BookCover', () => {
   it('no pide imagen sin un ISBN válido', () => {
     const { container } = render(<BookCover book={{ isbn: '123', genre: null }} />);
     expect(container.querySelector('img')).toBeNull();
-    expect(container.firstChild).toHaveClass('bg-stone-500');
+    expect(container.firstChild).toHaveClass('bg-neutral-500');
   });
 });

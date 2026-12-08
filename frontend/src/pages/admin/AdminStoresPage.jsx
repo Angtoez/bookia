@@ -14,7 +14,7 @@ import { plural } from '../../utils/plural.js';
 
 const ACTION =
   'rounded-md border px-3 py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60';
-const NEUTRAL = `${ACTION} border-stone-300 text-stone-800 hover:bg-stone-100 focus-visible:outline-primary-700`;
+const NEUTRAL = `${ACTION} border-stone-300 text-stone-800 hover:bg-stone-100 focus-visible:outline-accent`;
 
 /** Lo que se pierde al borrar una tienda; los libros siguen en el catálogo (FR-021). */
 function ImpactSummary({ impact }) {
@@ -60,14 +60,14 @@ export function AdminStoresPage() {
   else if (!data) content = <Spinner label="Cargando los establecimientos…" />;
   else if (data.items.length === 0) {
     content = (
-      <p className="rounded-xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center text-stone-700">
+      <p className="rounded-xl border border-dashed border-stone-300 bg-surface px-6 py-10 text-center text-stone-700">
         Todavía no hay establecimientos.
       </p>
     );
   } else {
     content = (
       <>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-surface">
           <table aria-busy={loading} className="w-full min-w-[44rem] text-left text-sm">
             <caption className="sr-only">Establecimientos</caption>
             <thead className="bg-stone-100 text-xs tracking-wide text-stone-600 uppercase">
@@ -124,7 +124,7 @@ export function AdminStoresPage() {
                         }}
                         disabled={pending?.item.id === store.id}
                         aria-label={`Eliminar «${store.name}»`}
-                        className={`${ACTION} border-red-300 text-red-800 hover:bg-red-50 focus-visible:outline-red-700`}
+                        className={`${ACTION} border-danger-line text-danger hover:bg-danger-soft focus-visible:outline-danger`}
                       >
                         Eliminar
                       </button>
@@ -146,7 +146,7 @@ export function AdminStoresPage() {
         <h1 className="text-2xl font-bold text-stone-900">Establecimientos</h1>
         <Link
           to="/admin/stores/new"
-          className="rounded-md bg-primary-700 px-4 py-2 text-sm font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+          className="rounded-md bg-primary-700 px-4 py-2 text-sm font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           Nuevo establecimiento
         </Link>

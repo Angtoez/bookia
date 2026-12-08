@@ -71,7 +71,7 @@ export function DeleteAccountSection() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-md border border-red-300 bg-white px-4 py-2.5 text-sm font-semibold text-red-800 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+        className="rounded-md border border-danger-line bg-surface px-4 py-2.5 text-sm font-semibold text-danger hover:bg-danger-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger"
       >
         Borrar mi cuenta
       </button>
@@ -106,7 +106,7 @@ export function DeleteAccountSection() {
           error={fieldError}
         />
         {general && (
-          <p role="alert" className="font-medium text-red-700">
+          <p role="alert" className="font-medium text-danger">
             {general}
           </p>
         )}

@@ -9,7 +9,7 @@ import {
 } from '../utils/storeBookForm.js';
 
 const INPUT =
-  'w-24 rounded-md border bg-white px-2 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-1';
+  'w-24 rounded-md border bg-surface px-2 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-1';
 const BUTTON =
   'rounded-md border px-3 py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50';
 
@@ -73,8 +73,8 @@ export function StoreBookRow({ item, currency, onSave, onRemove }) {
   const errorId = `row-${item.book_id}-error`;
   const tone = (field) =>
     errors[field]
-      ? 'border-red-500 focus-visible:outline-red-600'
-      : 'border-stone-300 focus-visible:outline-primary-700';
+      ? 'border-red-500 focus-visible:outline-danger'
+      : 'border-stone-300 focus-visible:outline-accent';
   const describedBy = errors.stock || errors.price || rowError ? errorId : undefined;
 
   return (
@@ -84,7 +84,7 @@ export function StoreBookRow({ item, currency, onSave, onRemove }) {
         <span className="block text-xs text-stone-600">{item.author}</span>
         <span className="block font-mono text-xs text-stone-500">{item.isbn}</span>
         {(errors.stock || errors.price || rowError) && (
-          <p id={errorId} role="alert" className="mt-2 text-sm text-red-700">
+          <p id={errorId} role="alert" className="mt-2 text-sm text-danger">
             {errors.stock ?? errors.price ?? rowError?.message}
           </p>
         )}
@@ -126,7 +126,7 @@ export function StoreBookRow({ item, currency, onSave, onRemove }) {
             onClick={save}
             disabled={!dirty || saving}
             aria-label={`Guardar «${item.title}»`}
-            className={`${BUTTON} border-primary-700 bg-primary-700 text-white hover:bg-primary-800 focus-visible:outline-primary-700`}
+            className={`${BUTTON} border-primary-700 bg-primary-700 text-white hover:bg-primary-800 focus-visible:outline-accent`}
           >
             {saving ? 'Guardando…' : 'Guardar'}
           </button>
@@ -135,7 +135,7 @@ export function StoreBookRow({ item, currency, onSave, onRemove }) {
             onClick={() => onRemove(item)}
             disabled={saving}
             aria-label={`Quitar «${item.title}»`}
-            className={`${BUTTON} border-red-300 text-red-800 hover:bg-red-50 focus-visible:outline-red-700`}
+            className={`${BUTTON} border-danger-line text-danger hover:bg-danger-soft focus-visible:outline-danger`}
           >
             Quitar
           </button>

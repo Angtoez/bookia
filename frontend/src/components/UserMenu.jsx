@@ -7,7 +7,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../hooks/useAuth.js';
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2';
-const ITEM = `block w-full rounded-md px-3 py-2 text-left text-sm font-medium text-stone-800 hover:bg-stone-100 ${FOCUS} focus-visible:outline-primary-700`;
+const ITEM = `block w-full rounded-md px-3 py-2 text-left text-sm font-medium text-stone-800 hover:bg-stone-100 ${FOCUS} focus-visible:outline-accent`;
 
 const USER = 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0';
 
@@ -156,13 +156,13 @@ export function UserMenu() {
           onClick={(event) => {
             if (event.target.closest('a')) setOpen(false);
           }}
-          className="absolute top-full right-0 z-30 mt-2 w-64 rounded-lg bg-white p-2 text-stone-900 shadow-lg ring-1 ring-stone-200"
+          className="absolute top-full right-0 z-30 mt-2 w-64 rounded-lg bg-surface p-2 text-stone-900 shadow-lg ring-1 ring-stone-200"
         >
           <div className="border-b border-stone-200 px-3 pt-1 pb-3">
             <p className="truncate text-sm font-semibold">{user.name}</p>
             <p className="truncate text-xs text-stone-500">{user.email}</p>
             {isAdmin && (
-              <p className="mt-1.5 inline-block rounded-full bg-primary-50 px-2 py-0.5 text-xs font-semibold text-primary-800">
+              <p className="mt-1.5 inline-block rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent-strong">
                 Administrador
               </p>
             )}
@@ -186,7 +186,7 @@ export function UserMenu() {
           </nav>
           {isAdmin && (
             <nav aria-label="Administración" className="border-t border-stone-200 py-1">
-              <p className="px-3 pt-2 pb-1 text-xs font-bold tracking-wider text-primary-700 uppercase">
+              <p className="px-3 pt-2 pb-1 text-xs font-bold tracking-wider text-accent uppercase">
                 Administración
               </p>
               {ADMIN_LINKS.map((link) => (
