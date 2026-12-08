@@ -169,11 +169,23 @@ describe('usersService y auditLogsService', () => {
     apiRequest.mockResolvedValue(null);
     await usersService.listUsers({ q: 'ana', page: 2 });
     await usersService.updateUser('u1', { role: 'admin' });
-    await auditLogsService.listAuditLogs({ entity_type: 'book', page: 1 });
+    await auditLogsService.listAuditLogs({ entity_type: 'book', store: 'deleted', page: 1 });
     expect(apiRequest.mock.calls).toEqual([
       ['/users', { query: { q: 'ana', page: 2, limit: undefined } }],
       ['/users/u1', { method: 'PATCH', body: { role: 'admin' } }],
-      ['/auditLogs', { query: { entity_type: 'book', page: 1, limit: undefined } }],
+      [
+        '/auditLogs',
+        {
+          query: {
+            entity_type: 'book',
+            store: 'deleted',
+            from: undefined,
+            to: undefined,
+            page: 1,
+            limit: undefined,
+          },
+        },
+      ],
     ]);
   });
 });

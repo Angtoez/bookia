@@ -113,6 +113,6 @@ Una reserva activa con `expires_at` vencido se devuelve ya como `expired` ([rese
 |---------------|---------|-----------|
 | `GET /users` | `q?` (nombre o correo), `page?`, `limit?` | `200` página de `{"id", "name", "email", "role", "status", "created_at"}` |
 | `PATCH /users/:id` | `{"role"?: "user"|"admin", "status"?: "active"|"disabled"}` | `200` usuario. `409 LAST_ADMIN`. Desactivar cancela sus reservas activas (`account_deactivated`). Auditado. |
-| `GET /auditLogs` | `entity_type?`, `page?`, `limit?` | `200` página de `{"id", "user": {"id","name"}|null, "action", "entity_type", "entity_id", "entity_label", "before", "after", "created_at"}`, de la más reciente a la más antigua |
+| `GET /auditLogs` | `entity_type?`, `store?` (id de un establecimiento o `deleted`), `from?`, `to?` (ISO 8601 con zona; `from` incluido, `to` excluido), `page?`, `limit?` | `200` página de `{"id", "user": {"id","name"}|null, "action", "entity_type", "entity_id", "entity_label", "before", "after", "created_at"}`, de la más reciente a la más antigua. `store` devuelve las entradas del establecimiento y las de su inventario (`store_book` con ese `store_id` en `before` o `after`); `deleted`, las de los establecimientos que ya no existen. `400` si `from` no es anterior a `to`. |
 
 No existen rutas de escritura sobre `auditLogs` (FR-028).

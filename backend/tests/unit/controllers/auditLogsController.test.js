@@ -3,10 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../../src/utils/pagination.js', () => ({ paginate: vi.fn() }));
 vi.mock('../../../src/models/User.js', () => ({ User: { find: vi.fn() } }));
+vi.mock('../../../src/models/Store.js', () => ({ Store: { find: vi.fn() } }));
 
 const { paginate } = await import('../../../src/utils/pagination.js');
 const { User } = await import('../../../src/models/User.js');
-const { listAuditLogs } = await import('../../../src/controllers/auditLogsController.js');
+const { Store } = await import('../../../src/models/Store.js');
+const { buildAuditFilter, listAuditLogs } =
+  await import('../../../src/controllers/auditLogsController.js');
 
 const page = (items) => ({ items, page: 1, limit: 20, total: items.length, total_pages: 1 });
 const log = (fields) => ({
@@ -58,5 +61,47 @@ describe('listAuditLogs', () => {
     expect(items[1]).toMatchObject({ user: null, user_deleted: false });
     expect(items[2]).toMatchObject({ user: null, user_deleted: true });
     expect(items[0]).toMatchObject({ id: 'l1', entity_id: 'b1', before: { title: 'A' } });
+  });
+});
+
+describe('buildAuditFilter', () => {
+  const STORE = '6ada2d140a661fbfdac74e0d';
+  const asStrings = (values) => values.map(String);
+
+  it('sin filtros devuelve {} y no consulta establecimientos', async () => {
+    expect(await buildAuditFilter({})).toEqual({});
+    expect(Store.find).not.toHaveBeenCalled();
+  });
+
+  it('las fechas usan $gte en from y $lt en to', async () => {
+    const filter = await buildAuditFilter({
+      from: '2026-12-08T00:00:00-06:00',
+      to: '2026-12-09T00:00:00-06:00',
+    });
+    // toMatchObject: mongoose.trusted añade una clave interna (un Symbol).
+    expect(filter.created_at).toMatchObject({
+      $gte: new Date('2026-12-08T06:00:00Z'),
+      $lt: new Date('2026-12-09T06:00:00Z'),
+    });
+  });
+
+  it('un establecimiento abarca su entrada y las de su inventario', async () => {
+    const filter = await buildAuditFilter({ store: STORE, entity_type: 'store_book' });
+    expect(filter.entity_type).toBe('store_book');
+    expect(filter.$or.map((c) => c.entity_type)).toEqual(['store', 'store_book', 'store_book']);
+    expect(asStrings(filter.$or[1]['before.store_id'].$in)).toEqual([STORE, STORE]);
+    expect(asStrings(filter.$or[2]['after.store_id'].$in)).toEqual([STORE, STORE]);
+    expect(Store.find).not.toHaveBeenCalled();
+  });
+
+  it('deleted excluye los establecimientos que existen', async () => {
+    Store.find.mockReturnValue({ lean: () => Promise.resolve([{ _id: STORE }]) });
+    const filter = await buildAuditFilter({ store: 'deleted' });
+    const [store, inventory] = filter.$or;
+    expect(asStrings(store.entity_id.$nin)).toEqual([STORE, STORE]);
+    expect(inventory.$and.map((c) => Object.keys(c)[0])).toEqual([
+      'before.store_id',
+      'after.store_id',
+    ]);
   });
 });
