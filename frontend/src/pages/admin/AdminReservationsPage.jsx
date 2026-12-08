@@ -103,7 +103,7 @@ export function AdminReservationsPage() {
   } else {
     content = (
       <>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-surface">
+        <div className="relative overflow-x-auto rounded-xl border border-stone-200 bg-surface">
           <table aria-busy={loading} className="w-full min-w-[56rem] text-left text-sm">
             <caption className="sr-only">Reservas</caption>
             <thead className="bg-stone-100 text-xs tracking-wide text-stone-600 uppercase">
