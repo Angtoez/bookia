@@ -6,6 +6,7 @@ import { createAuthRouter } from './authRoutes.js';
 import { createBooksRouter } from './booksRoutes.js';
 import { createConfigRouter } from './configRoutes.js';
 import { createFavoritesRouter } from './favoritesRoutes.js';
+import { createNotificationsRouter } from './notificationsRoutes.js';
 import { createReservationsRouter } from './reservationsRoutes.js';
 import { createStoresRouter } from './storesRoutes.js';
 import { createUsersRouter } from './usersRoutes.js';
@@ -19,6 +20,7 @@ export function createApiRouter() {
   router.use('/stores', createStoresRouter());
   router.use('/reservations', createReservationsRouter());
   router.use('/favorites', createFavoritesRouter());
+  router.use('/notifications', createNotificationsRouter());
   router.use('/users', createUsersRouter());
   router.use('/auditLogs', createAuditLogsRouter());
   return router;

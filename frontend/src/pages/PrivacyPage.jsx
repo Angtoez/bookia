@@ -98,6 +98,11 @@ export function PrivacyPage() {
             <strong>Tus favoritos:</strong> los libros que marcas con el corazón.
           </li>
           <li>
+            <strong>Tus notificaciones:</strong> los avisos de la campana sobre tus reservas (lista
+            para recoger, a punto de caducar, cancelada o caducada), con el libro, la librería, la
+            fecha y si ya los has leído.
+          </li>
+          <li>
             <strong>Registro de actividad:</strong> Bookia guarda qué cambios hacen los
             administradores (por ejemplo, marcar una reserva como lista o desactivar una cuenta). Si
             el cambio afecta a tu cuenta, el registro incluye tu nombre y tu correo, nunca tu
@@ -167,13 +172,15 @@ export function PrivacyPage() {
       <Section id="conservacion" title="6. Cuánto tiempo los guardamos">
         <p>
           Conservamos los datos de tu cuenta, tus reservas y tus favoritos mientras tu cuenta
-          exista. Si un libro se retira del catálogo, desaparece de tus favoritos.
+          exista. Si un libro se retira del catálogo, desaparece de tus favoritos. Las
+          notificaciones se borran solas a los 90 días.
         </p>
         <p>
           Si borras tu cuenta desde <AccountLink />, tu nombre, tu correo y tu contraseña se
-          eliminan en ese momento, tus reservas activas se cancelan y tus favoritos se borran. Las
-          reservas ya cerradas se conservan para el historial de las librerías, pero sin ningún dato
-          que te identifique, y el registro de actividad deja de mostrar tu nombre y tu correo.
+          eliminan en ese momento, tus reservas activas se cancelan y tus favoritos y tus
+          notificaciones se borran. Las reservas ya cerradas se conservan para el historial de las
+          librerías, pero sin ningún dato que te identifique, y el registro de actividad deja de
+          mostrar tu nombre y tu correo.
         </p>
       </Section>
 
