@@ -15,6 +15,7 @@ import {
   invalidTransition,
   isOverdue,
 } from './reservationTransitions.js';
+import { withPickupCodeRetry } from './pickupCodeService.js';
 import { runInTransaction } from './transaction.js';
 
 const LIST_SORT = { created_at: -1, _id: -1 };
@@ -34,6 +35,11 @@ const duplicateReservation = () =>
  * impiden reservar por encima del stock o del límite, incluso con peticiones simultáneas.
  */
 export async function createReservation({ user, bookId, storeId }) {
+  // Si el código de recogida choca con otro, se repite todo con uno nuevo (feature 003, R2).
+  return withPickupCodeRetry(() => insertReservation({ user, bookId, storeId }));
+}
+
+async function insertReservation({ user, bookId, storeId }) {
   return runInTransaction(async (session) => {
     const now = new Date();
     const storeBook = await StoreBook.findOne({ store_id: storeId, book_id: bookId }).session(
@@ -182,6 +188,7 @@ export function toPublic(reservation) {
     ready_at: reservation.ready_at ?? null,
     expires_at: reservation.expires_at ?? null,
     closed_at: reservation.closed_at ?? null,
+    pickup_code: reservation.pickup_code ?? null,
   };
   const user = reservation.user_id;
   if (user && typeof user === 'object' && 'email' in user) {

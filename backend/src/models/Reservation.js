@@ -1,5 +1,6 @@
 // Reserva de una unidad de un libro en un punto de venta (data-model § Reservation).
 import mongoose from 'mongoose';
+import { PICKUP_CODE_PATTERN, generatePickupCode } from '../utils/pickupCode.js';
 import { toJSONOptions } from '../utils/toJSON.js';
 
 export const RESERVATION_STATUSES = ['pending', 'ready', 'picked_up', 'cancelled', 'expired'];
@@ -38,6 +39,12 @@ const reservationSchema = new mongoose.Schema(
     ready_at: { type: Date, default: null },
     closed_at: { type: Date, default: null },
     cancel_reason: { type: String, enum: [...CANCEL_REASONS, null], default: null },
+    // Código de recogida (feature 003): se asigna al crear la reserva y no cambia nunca.
+    pickup_code: {
+      type: String,
+      default: generatePickupCode,
+      match: [PICKUP_CODE_PATTERN, 'El código de recogida no es válido'],
+    },
   },
   {
     collection: 'reservations',
@@ -50,6 +57,11 @@ const reservationSchema = new mongoose.Schema(
 reservationSchema.index(
   { user_id: 1, book_id: 1, store_id: 1 },
   { unique: true, partialFilterExpression: { is_active: true } },
+);
+// Parcial: las reservas anteriores a la feature 003 no tienen código hasta ensurePickupCodes.
+reservationSchema.index(
+  { pickup_code: 1 },
+  { unique: true, partialFilterExpression: { pickup_code: { $type: 'string' } } },
 );
 reservationSchema.index({ user_id: 1, created_at: -1 });
 reservationSchema.index({ status: 1, store_id: 1, created_at: -1 });

@@ -1,10 +1,12 @@
-// "Mis reservas": estado, fechas y cancelación de las reservas propias (US5, FR-022g).
+// "Mis reservas": estado, fechas y cancelación de las reservas propias (US5, FR-022g), y el QR
+// de recogida de las activas (feature 003).
 import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router';
 import { ConfirmDialog } from '../components/ConfirmDialog.jsx';
 import { ErrorMessage } from '../components/ErrorMessage.jsx';
 import { Notice } from '../components/Notice.jsx';
 import { Pagination } from '../components/Pagination.jsx';
+import { PickupQrDialog } from '../components/PickupQrDialog.jsx';
 import { Spinner } from '../components/Spinner.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
 import { useConfig } from '../hooks/useConfig.js';
@@ -42,6 +44,15 @@ function DeadlineLine({ reservation }) {
   );
 }
 
+/** Icono decorativo del botón «Mostrar QR». */
+function QrIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="currentColor">
+      <path d="M1 1h6v6H1zm2 2v2h2V3zm6-2h6v6H9zm2 2v2h2V3zM1 9h6v6H1zm2 2v2h2v-2zm6-2h2v2H9zm4 0h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2H9zm4 0h2v2h-2z" />
+    </svg>
+  );
+}
+
 export function MyReservationsPage() {
   const { params, data, items, error, loading, reload, setParams } = useReservations();
   const config = useConfig();
@@ -49,6 +60,8 @@ export function MyReservationsPage() {
   const [notice, setNotice] = useState(null);
   // {reservation, busy?, error?}: la reserva que se va a cancelar.
   const [cancelling, setCancelling] = useState(null);
+  // La reserva cuyo QR se está mostrando.
+  const [showingQr, setShowingQr] = useState(null);
 
   useEffect(() => {
     document.title = 'Mis reservas · Bookia';
@@ -115,17 +128,30 @@ export function MyReservationsPage() {
                 <DeadlineLine reservation={reservation} />
               </div>
               {isActiveReservation(reservation) && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setNotice(null);
-                    setCancelling({ reservation });
-                  }}
-                  aria-label={`Cancelar la reserva de «${reservation.book_title}»`}
-                  className="self-start rounded-md border border-danger-line px-3 py-1.5 text-sm font-medium text-danger hover:bg-danger-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger"
-                >
-                  Cancelar
-                </button>
+                <div className="flex flex-wrap gap-2 self-start">
+                  {reservation.pickup_code && (
+                    <button
+                      type="button"
+                      onClick={() => setShowingQr(reservation)}
+                      aria-label={`Mostrar el QR de la reserva de «${reservation.book_title}»`}
+                      className="inline-flex items-center gap-1.5 rounded-md bg-primary-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <QrIcon />
+                      Mostrar QR
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNotice(null);
+                      setCancelling({ reservation });
+                    }}
+                    aria-label={`Cancelar la reserva de «${reservation.book_title}»`}
+                    className="rounded-md border border-danger-line px-3 py-1.5 text-sm font-medium text-danger hover:bg-danger-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger"
+                  >
+                    Cancelar
+                  </button>
+                </div>
               )}
             </li>
           ))}
@@ -179,6 +205,11 @@ export function MyReservationsPage() {
         <p>La unidad volverá a estar disponible para otras personas.</p>
         <ErrorMessage error={cancelling?.error} />
       </ConfirmDialog>
+      <PickupQrDialog
+        reservation={showingQr}
+        currency={config?.currency}
+        onClose={() => setShowingQr(null)}
+      />
     </section>
   );
 }

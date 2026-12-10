@@ -29,6 +29,7 @@ const reservation = (id, extra = {}) => ({
   ready_at: null,
   expires_at: '2026-10-27T10:00:00.000Z',
   closed_at: null,
+  pickup_code: `BK-${id.toUpperCase().padEnd(4, 'X')}-9QXA`,
   ...extra,
 });
 const page = (items) => ({ items, page: 1, limit: 20, total: items.length, total_pages: 1 });
@@ -134,5 +135,34 @@ describe('MyReservationsPage', () => {
     await waitFor(() => expect(currentSearch).toBe('?status=ready'));
     expect(await screen.findByText('No tienes reservas en este estado.')).toBeInTheDocument();
     expect(service.listMyReservations).toHaveBeenLastCalledWith({ status: 'ready', page: 1 });
+  });
+
+  it('muestra el QR de recogida solo en las reservas activas', async () => {
+    const user = userEvent.setup();
+    service.listMyReservations.mockResolvedValue(
+      page([
+        reservation('r2', { status: 'ready' }),
+        reservation('r3', { status: 'picked_up', expires_at: null }),
+        reservation('r4', { status: 'cancelled', cancel_reason: 'user', expires_at: null }),
+        reservation('r5', { status: 'expired', expires_at: null }),
+      ]),
+    );
+    renderPage();
+    const [ready, ...closed] = await screen.findAllByRole('listitem');
+    for (const item of closed)
+      expect(within(item).queryByRole('button', { name: /QR/ })).toBeNull();
+
+    await user.click(
+      within(ready).getByRole('button', { name: 'Mostrar el QR de la reserva de «Libro r2»' }),
+    );
+    const dialog = screen.getByRole('dialog', { name: 'Tu código de recogida' });
+    expect(within(dialog).getByRole('img', { name: 'QR del código BK-R2XX-9QXA' })).toBeVisible();
+    expect(within(dialog).getByText('BK-R2XX-9QXA')).toBeInTheDocument();
+    expect(within(dialog).getByText('Libro r2')).toBeInTheDocument();
+    expect(within(dialog).getByText(/Librería Centro · .*185,50/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Enséñalo en la tienda/)).toBeInTheDocument();
+
+    await user.click(within(dialog).getByRole('button', { name: 'Cerrar' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

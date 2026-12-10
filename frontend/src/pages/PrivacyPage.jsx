@@ -14,7 +14,7 @@ export const PRIVACY_OWNER = {
   email: 'bookiahuau@gmail.com', // Correo para ejercer los derechos de privacidad.
 };
 
-export const PRIVACY_UPDATED = '29 de noviembre de 2026';
+export const PRIVACY_UPDATED = '9 de diciembre de 2026';
 
 function Owner({ field, label }) {
   const value = PRIVACY_OWNER[field];
@@ -89,7 +89,10 @@ export function PrivacyPage() {
           </li>
           <li>
             <strong>Tus reservas:</strong> qué libro reservas, en qué librería, el precio del
-            momento, las fechas y su estado (pendiente, lista, recogida, cancelada o caducada).
+            momento, las fechas y su estado (pendiente, lista, recogida, cancelada o caducada). Cada
+            reserva tiene además un código de recogida al azar, que ves como QR en «Mis reservas» y
+            que la librería usa para encontrarla al entregarte el libro. El código no contiene
+            ningún dato tuyo.
           </li>
           <li>
             <strong>Tus favoritos:</strong> los libros que marcas con el corazón.
