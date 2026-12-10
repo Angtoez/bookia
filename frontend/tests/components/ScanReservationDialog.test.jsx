@@ -8,6 +8,14 @@ vi.mock('../../src/services/reservationsService.js', () => ({
   markPickedUp: vi.fn(),
 }));
 vi.mock('../../src/services/configService.js', () => ({ getConfig: vi.fn() }));
+// La cámara tiene sus propias pruebas: aquí un botón hace de lectura de un QR.
+vi.mock('../../src/components/QrCameraScanner.jsx', () => ({
+  QrCameraScanner: ({ onCode }) => (
+    <button type="button" onClick={() => onCode('BK-7F3K-9QXA')}>
+      Simular lectura
+    </button>
+  ),
+}));
 
 const service = await import('../../src/services/reservationsService.js');
 const { getConfig } = await import('../../src/services/configService.js');
@@ -129,5 +137,17 @@ describe('ScanReservationDialog', () => {
     await user.click(await within(dialog).findByRole('button', { name: 'Marcar recogida' }));
     expect(await within(dialog).findByRole('alert')).toHaveTextContent('no admite ese cambio');
     expect(within(dialog).getByText(/Esta reserva está recogida/)).toBeInTheDocument();
+  });
+
+  it('un QR leído con la cámara busca la reserva sin escribir nada', async () => {
+    const user = userEvent.setup();
+    service.findReservationByCode.mockResolvedValue(found('ready'));
+    const dialog = renderDialog();
+    await user.click(within(dialog).getByRole('button', { name: 'Simular lectura' }));
+    expect(service.findReservationByCode).toHaveBeenCalledWith(CODE);
+    expect(within(dialog).getByRole('textbox', { name: 'Código de la reserva' })).toHaveValue(CODE);
+    expect(
+      await within(dialog).findByRole('button', { name: 'Marcar recogida' }),
+    ).toBeInTheDocument();
   });
 });

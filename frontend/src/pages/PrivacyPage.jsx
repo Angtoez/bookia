@@ -92,7 +92,8 @@ export function PrivacyPage() {
             momento, las fechas y su estado (pendiente, lista, recogida, cancelada o caducada). Cada
             reserva tiene además un código de recogida al azar, que ves como QR en «Mis reservas» y
             que la librería usa para encontrarla al entregarte el libro. El código no contiene
-            ningún dato tuyo.
+            ningún dato tuyo. Si la librería lo lee con la cámara de su dispositivo, la imagen se
+            procesa en ese mismo dispositivo y no se envía ni se guarda.
           </li>
           <li>
             <strong>Tus favoritos:</strong> los libros que marcas con el corazón.

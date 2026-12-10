@@ -25,6 +25,9 @@ const helmetOptions = {
         'https://archive.org',
         'https://*.archive.org',
       ],
+      // El lector de QR de la administración (qr-scanner) crea su worker desde un blob: (feature
+      // 003, research R8). No afecta a los scripts de la página, que siguen siendo solo 'self'.
+      'worker-src': ["'self'", 'blob:'],
     },
   },
 };

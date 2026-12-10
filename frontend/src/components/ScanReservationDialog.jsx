@@ -1,5 +1,6 @@
-// Mostrador (feature 003, historia 2): busca una reserva por su código de recogida, escrito o
-// leído con una pistola lectora que teclea el código e Intro, y la hace avanzar de estado.
+// Mostrador (feature 003, historias 2 y 3): busca una reserva por su código de recogida, leído
+// con la cámara, escrito o tecleado por una pistola lectora (código e Intro), y la hace avanzar
+// de estado.
 // Se monta al abrirlo y se desmonta al cerrarlo, así que cada apertura empieza de cero.
 import { useEffect, useId, useRef, useState } from 'react';
 import { useConfig } from '../hooks/useConfig.js';
@@ -9,6 +10,7 @@ import { formatPrice } from '../utils/formatPrice.js';
 import { normalizePickupCode } from '../utils/pickupCode.js';
 import { cancelReasonLabel, reservationStatusLabel } from '../utils/reservationStatusLabel.js';
 import { ErrorMessage } from './ErrorMessage.jsx';
+import { QrCameraScanner } from './QrCameraScanner.jsx';
 import { StatusBadge } from './StatusBadge.jsx';
 
 // La única acción que se ofrece en cada estado activo (FR-017); cancelar sigue en la tabla.
@@ -163,6 +165,12 @@ export function ScanReservationDialog({ onClose }) {
         <h2 id={titleId} className="text-lg font-semibold text-stone-900">
           Escanear reserva
         </h2>
+        <QrCameraScanner
+          onCode={(scanned) => {
+            setCode(scanned);
+            search(scanned);
+          }}
+        />
         <form
           className="space-y-1"
           onSubmit={(event) => {

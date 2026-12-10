@@ -34,8 +34,7 @@ Aplicación web para consultar libros y saber en qué puntos de venta están dis
 | Recorridos manuales de la 001 (T135) y de Mi cuenta (T046): resultados en `specs/*/checklists/validation.md` | ✅ |
 | Política de privacidad (`/privacidad`) y aviso en el registro | ✅ |
 | Mi cuenta (feature 002): ver y cambiar el nombre, cambiar la contraseña cerrando las demás sesiones, descargar los datos y borrar la cuenta | ✅ |
-| QR de recogida (feature 003): código `BK-XXXX-XXXX` en cada reserva, QR en «Mis reservas» y «Escanear reserva» en la administración (escrito o con pistola lectora) | ✅ |
-| QR de recogida: leer el QR con la cámara (historia 3 de la 003) | Pendiente |
+| QR de recogida (feature 003): código `BK-XXXX-XXXX` en cada reserva, QR en «Mis reservas» y «Escanear reserva» en la administración (con la cámara, escrito o con pistola lectora) | ✅ |
 | Notificaciones (feature 004): campana en la cabecera con avisos de reserva lista (con «Mostrar QR»), cancelada, a punto de caducar y caducada | ✅ |
 
 Las valoraciones con estrellas (carrusel «Los mejor valorados» y ficha del libro) son **provisionales**: Bookia aún no tiene reseñas propias y usa valoraciones reales de Open Library guardadas en `frontend/src/services/topRatedSample.js`. Cuando exista el endpoint de reseñas, solo hay que cambiar `reviewsService.js`.
