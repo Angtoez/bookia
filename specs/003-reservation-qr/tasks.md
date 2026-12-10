@@ -100,7 +100,7 @@ Son las de la [feature 002](../002-my-account/tasks.md#convenciones-para-todas-l
 
 ### Pruebas de la historia 2
 
-- [ ] T020 [P] [US2] Añade a `reservations.pickupCode.test.js` el bloque «búsqueda»:
+- [X] T020 [P] [US2] Añade a `reservations.pickupCode.test.js` el bloque «búsqueda»:
   - 200 a un admin, con `user`;
   - acepta minúsculas y sin guiones;
   - 401 sin sesión;
@@ -110,7 +110,7 @@ Son las de la [feature 002](../002-my-account/tasks.md#convenciones-para-todas-l
   - una reserva vencida se devuelve como `expired`;
   - `user: null` si la cuenta se borró;
   - 429 al pasar del límite.
-- [ ] T021 [P] [US2] Escribe `frontend/tests/components/ScanReservationDialog.test.jsx`, con el servicio mockeado:
+- [X] T021 [P] [US2] Escribe `frontend/tests/components/ScanReservationDialog.test.jsx`, con el servicio mockeado:
   - Intro busca;
   - normaliza el código antes de llamar;
   - formato no válido sin llamar a la API;
@@ -118,15 +118,15 @@ Son las de la [feature 002](../002-my-account/tasks.md#convenciones-para-todas-l
   - aviso sin acción en las cerradas;
   - 404 con su mensaje;
   - tras la acción, el campo queda vacío y con foco.
-- [ ] T022 [P] [US2] Amplía `frontend/tests/pages/AdminReservationsPage.test.jsx`: «Escanear reserva» abre el diálogo y al cerrarlo se recarga la tabla.
+- [X] T022 [P] [US2] Amplía `frontend/tests/pages/AdminReservationsPage.test.jsx`: «Escanear reserva» abre el diálogo y al cerrarlo se recarga la tabla.
 
 ### Implementación de la historia 2
 
-- [ ] T023 [US2] Añade `createLookupRateLimit` a `backend/src/middlewares/rateLimit.js`, `pickupCodeParamSchema` a `reservationValidators.js`, `findByPickupCode` a `reservationService.js`, `findByCode` a `reservationsController.js` y la ruta `GET /byCode/:code` a `reservationsRoutes.js` ([R5](./research.md#r5-búsqueda-por-código)). La ruta va antes de las que llevan `/:id`.
-- [ ] T024 [P] [US2] Añade `findReservationByCode(code)` a `frontend/src/services/reservationsService.js`.
-- [ ] T025 [US2] Crea `frontend/src/components/ScanReservationDialog.jsx` ([R6](./research.md#r6-acciones-desde-el-diálogo)).
-- [ ] T026 [US2] Añade el botón «Escanear reserva» a `frontend/src/pages/admin/AdminReservationsPage.jsx`.
-- [ ] T027 [US2] Añade la ruta nueva a `specs/001-book-catalog-stores/contracts/rest-api.md`.
+- [X] T023 [US2] Añade `createLookupRateLimit` a `backend/src/middlewares/rateLimit.js`, `pickupCodeParamSchema` a `reservationValidators.js`, `findByPickupCode` a `reservationService.js`, `findByCode` a `reservationsController.js` y la ruta `GET /byCode/:code` a `reservationsRoutes.js` ([R5](./research.md#r5-búsqueda-por-código)). La ruta va antes de las que llevan `/:id`.
+- [X] T024 [P] [US2] Añade `findReservationByCode(code)` a `frontend/src/services/reservationsService.js`.
+- [X] T025 [US2] Crea `frontend/src/components/ScanReservationDialog.jsx` ([R6](./research.md#r6-acciones-desde-el-diálogo)).
+- [X] T026 [US2] Añade el botón «Escanear reserva» a `frontend/src/pages/admin/AdminReservationsPage.jsx`.
+- [X] T027 [US2] Añade la ruta nueva a `specs/001-book-catalog-stores/contracts/rest-api.md`.
 
 ---
 

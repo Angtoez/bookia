@@ -13,3 +13,19 @@ export function createAuthRateLimit() {
     },
   });
 }
+
+/**
+ * Búsqueda de reservas por código (feature 003, research R5): va detrás de requireRole('admin'),
+ * así que solo cuenta a los administradores. Sobra para un mostrador y frena un barrido masivo.
+ */
+export function createLookupRateLimit() {
+  return rateLimit({
+    windowMs: 60 * 1000,
+    limit: 60,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    handler: (_req, _res, next) => {
+      next(new HttpError(429, 'TOO_MANY_REQUESTS', 'Demasiadas búsquedas; espera un momento'));
+    },
+  });
+}

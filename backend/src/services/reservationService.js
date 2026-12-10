@@ -170,6 +170,17 @@ export async function listAllReservations({ status, store_id: storeId, page, lim
   });
 }
 
+/** Reserva con ese código (ya normalizado), con los datos del usuario (feature 003, R5). */
+export async function findByPickupCode(code) {
+  await runInTransaction((session) => expireOverdue({ pickup_code: code }, session));
+  const reservation = await Reservation.findOne({ pickup_code: code }).populate(
+    'user_id',
+    'name email',
+  );
+  if (!reservation) throw notFound('No hay ninguna reserva con ese código');
+  return reservation;
+}
+
 const idOf = (value) => String(value?._id ?? value);
 
 /** Reservation según contracts/rest-api.md; con user_id poblado añade `user`. No cambia el estado. */

@@ -9,8 +9,12 @@ vi.mock('../../src/services/reservationsService.js', () => ({
   cancelReservation: vi.fn(),
   markReady: vi.fn(),
   markPickedUp: vi.fn(),
+  findReservationByCode: vi.fn(),
 }));
 vi.mock('../../src/services/storesService.js', () => ({ listStores: vi.fn() }));
+vi.mock('../../src/services/configService.js', () => ({
+  getConfig: vi.fn().mockResolvedValue({ currency: 'MXN' }),
+}));
 
 const service = await import('../../src/services/reservationsService.js');
 const { listStores } = await import('../../src/services/storesService.js');
@@ -141,5 +145,29 @@ describe('AdminReservationsPage', () => {
       }),
     );
     expect(listStores).toHaveBeenCalledWith({ limit: 50 });
+  });
+
+  it('«Escanear reserva» abre el diálogo y recarga la tabla si se cambió una reserva', async () => {
+    const user = userEvent.setup();
+    service.findReservationByCode.mockResolvedValue({
+      ...reservation('r1', 'pending'),
+      price_cents: 1000,
+      pickup_code: 'BK-7F3K-9QXA',
+    });
+    service.markReady.mockResolvedValue(reservation('r1', 'ready'));
+    renderPage();
+    await rowOf('Libro r1');
+    await user.click(screen.getByRole('button', { name: 'Escanear reserva' }));
+    const dialog = screen.getByRole('dialog', { name: 'Escanear reserva' });
+    await user.type(
+      within(dialog).getByRole('textbox', { name: 'Código de la reserva' }),
+      'BK-7F3K-9QXA{Enter}',
+    );
+    await user.click(await within(dialog).findByRole('button', { name: 'Marcar lista' }));
+    await within(dialog).findByText(/Hecho:/);
+    const loads = service.listReservations.mock.calls.length;
+    await user.click(within(dialog).getByRole('button', { name: 'Cerrar' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await waitFor(() => expect(service.listReservations.mock.calls.length).toBe(loads + 1));
   });
 });

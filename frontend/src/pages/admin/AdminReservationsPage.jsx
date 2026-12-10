@@ -1,9 +1,11 @@
 // Gestión de reservas: filtro por estado y tienda, y cambios de estado con confirmación (US5).
+// «Escanear reserva» busca una reserva por su código de recogida (feature 003).
 import { useEffect, useId, useState } from 'react';
 import { ConfirmDialog } from '../../components/ConfirmDialog.jsx';
 import { ErrorMessage } from '../../components/ErrorMessage.jsx';
 import { Notice } from '../../components/Notice.jsx';
 import { Pagination } from '../../components/Pagination.jsx';
+import { ScanIcon, ScanReservationDialog } from '../../components/ScanReservationDialog.jsx';
 import { Spinner } from '../../components/Spinner.jsx';
 import { StatusBadge } from '../../components/StatusBadge.jsx';
 import { useApiQuery } from '../../hooks/useApiQuery.js';
@@ -72,6 +74,7 @@ export function AdminReservationsPage() {
   const [notice, setNotice] = useState(null);
   // {reservation, action, busy?, error?}: el cambio de estado pendiente de confirmar.
   const [pending, setPending] = useState(null);
+  const [scanning, setScanning] = useState(false);
 
   useEffect(() => {
     document.title = 'Reservas · Administración · Bookia';
@@ -205,7 +208,20 @@ export function AdminReservationsPage() {
   const action = pending && ACTIONS[pending.action];
   return (
     <section className="space-y-6">
-      <h1 className="text-2xl font-bold text-stone-900">Reservas</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-stone-900">Reservas</h1>
+        <button
+          type="button"
+          onClick={() => {
+            setNotice(null);
+            setScanning(true);
+          }}
+          className="inline-flex items-center gap-2 rounded-md bg-primary-700 px-4 py-2 text-sm font-medium text-white hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <ScanIcon />
+          Escanear reserva
+        </button>
+      </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:w-2/3">
         <div className="space-y-1">
           <label htmlFor={statusId} className="block text-sm font-medium text-stone-800">
@@ -267,6 +283,14 @@ export function AdminReservationsPage() {
         )}
         <ErrorMessage error={pending?.error} />
       </ConfirmDialog>
+      {scanning && (
+        <ScanReservationDialog
+          onClose={(changed) => {
+            setScanning(false);
+            if (changed) reload();
+          }}
+        />
+      )}
     </section>
   );
 }

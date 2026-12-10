@@ -94,6 +94,7 @@
 | `GET /reservations` | admin | `status?`, `store_id?`, `page?`, `limit?` | `200` página de `Reservation` con `user: {"id","name","email"}` |
 | `POST /reservations/:id/ready` | admin | — | `200 Reservation`. `409 INVALID_TRANSITION`. Auditado. |
 | `POST /reservations/:id/pickup` | admin | — | `200 Reservation`. `409 INVALID_TRANSITION`. Auditado. |
+| `GET /reservations/byCode/:code` | admin | código de recogida, con o sin guiones | `200 Reservation` con `user`. `400` si el formato no es válido, `404` si no existe, `429` tras 60 por minuto. Feature 003. |
 
 `Reservation` = `{"id", "book_id", "store_id", "book_title", "store_name", "store_address", "price_cents", "status": "pending"|"ready"|"picked_up"|"cancelled"|"expired", "cancel_reason", "created_at", "ready_at", "expires_at", "closed_at", "pickup_code"}`
 
