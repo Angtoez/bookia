@@ -1,6 +1,7 @@
 // Borrado y exportación de la propia cuenta (feature 002, research R4, R5 y R7).
 import { AuditLog, DELETED_ACCOUNT_LABEL } from '../models/AuditLog.js';
 import { Favorite } from '../models/Favorite.js';
+import { Notification } from '../models/Notification.js';
 import { Reservation } from '../models/Reservation.js';
 import { User } from '../models/User.js';
 import { assertAnotherActiveAdmin } from './adminGuard.js';
@@ -20,6 +21,8 @@ export async function deleteAccountCascade(user, session) {
   }
   await cancelActiveFor({ user_id: user._id }, 'account_deleted', user._id, session);
   await Favorite.deleteMany({ user_id: user._id }).session(session);
+  // Sus notificaciones (feature 004) se van con la cuenta.
+  await Notification.deleteMany({ user_id: user._id }).session(session);
   // Lo único que guardaba el nombre o el correo eran las entradas sobre la propia cuenta.
   await AuditLog.anonymizeAccount(user._id, session);
   await record(
@@ -43,7 +46,7 @@ const orNull = (value) => value ?? null;
  * a campo, sin copiar documentos, para que no se cuele ningún dato interno ni de seguridad.
  */
 export async function buildAccountExport(user) {
-  const [reservations, favorites] = await Promise.all([
+  const [reservations, favorites, notifications] = await Promise.all([
     Reservation.find({ user_id: user._id })
       .sort({ created_at: -1, _id: -1 })
       .populate('book_id', 'isbn')
@@ -52,6 +55,7 @@ export async function buildAccountExport(user) {
       .sort({ created_at: -1 })
       .populate('book_id', 'title author isbn')
       .lean(),
+    Notification.find({ user_id: user._id }).sort({ created_at: -1 }).lean(),
   ]);
   return {
     exported_at: new Date().toISOString(),
@@ -80,5 +84,15 @@ export async function buildAccountExport(user) {
         isbn: f.book_id.isbn,
         added_at: f.created_at,
       })),
+    // Avisos de sus reservas (feature 004, FR-016).
+    notifications: notifications.map((n) => ({
+      type: n.type,
+      book_title: n.book_title,
+      store_name: n.store_name,
+      expires_at: orNull(n.expires_at),
+      cancel_reason: orNull(n.cancel_reason),
+      read: n.read_at != null,
+      created_at: n.created_at,
+    })),
   };
 }

@@ -3,6 +3,7 @@
 import mongoose from 'mongoose';
 import { ENV } from '../config/env.js';
 import { Reservation } from '../models/Reservation.js';
+import { notifyExpiringSoon } from '../services/notificationService.js';
 import { transition } from '../services/reservationService.js';
 
 const BATCH_SIZE = 100;
@@ -42,8 +43,10 @@ export function startExpirationJob() {
     running = true;
     try {
       await runExpiration();
+      // Avisos de «caduca pronto» (feature 004, research R2).
+      await notifyExpiringSoon();
     } catch (err) {
-      console.error(`Error al caducar reservas: ${err.message}`);
+      console.error(`Error al caducar reservas o avisar de plazos: ${err.message}`);
     } finally {
       running = false;
     }

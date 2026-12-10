@@ -165,4 +165,30 @@ describe('MyReservationsPage', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Cerrar' }));
     expect(screen.queryByRole('dialog')).toBeNull();
   });
+
+  it('?qr=<id> abre el QR de esa reserva y al cerrarlo quita el parámetro', async () => {
+    const user = userEvent.setup();
+    service.listMyReservations.mockResolvedValue(
+      page([reservation('r1'), reservation('r2', { status: 'ready' })]),
+    );
+    renderPage('/me/reservations?qr=r2');
+    const dialog = await screen.findByRole('dialog', { name: 'Tu código de recogida' });
+    expect(within(dialog).getByText('Libro r2')).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: 'Cerrar' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await waitFor(() => expect(currentSearch).toBe(''));
+  });
+
+  it('?qr=<id> de una reserva cerrada avisa y no abre nada', async () => {
+    const user = userEvent.setup();
+    service.listMyReservations.mockResolvedValue(
+      page([reservation('r1', { status: 'picked_up', expires_at: null })]),
+    );
+    renderPage('/me/reservations?qr=r1');
+    expect(await screen.findByText(/Esa reserva ya no está activa/)).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Cerrar aviso' }));
+    await waitFor(() => expect(currentSearch).toBe(''));
+    expect(screen.queryByText(/Esa reserva ya no está activa/)).toBeNull();
+  });
 });

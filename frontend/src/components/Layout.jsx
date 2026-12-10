@@ -5,6 +5,7 @@ import { BookIcon } from './BookIcon.jsx';
 import { FlashNotice } from './FlashNotice.jsx';
 import { NavBar } from './NavBar.jsx';
 import { NavSearch } from './NavSearch.jsx';
+import { NotificationBell } from './NotificationBell.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 import { UserMenu } from './UserMenu.jsx';
@@ -38,6 +39,7 @@ export function Layout({ children }) {
           <div className="flex flex-1 items-center justify-end gap-1">
             <NavSearch />
             <ThemeToggle />
+            <NotificationBell />
             <UserMenu />
           </div>
         </div>

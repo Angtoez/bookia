@@ -1,7 +1,8 @@
 // "Mis reservas": estado, fechas y cancelación de las reservas propias (US5, FR-022g), y el QR
-// de recogida de las activas (feature 003).
+// de recogida de las activas (feature 003). Con ?qr=<id> (enlace de una notificación, feature 004)
+// se abre directamente el QR de esa reserva.
 import { useEffect, useId, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { ConfirmDialog } from '../components/ConfirmDialog.jsx';
 import { ErrorMessage } from '../components/ErrorMessage.jsx';
 import { Notice } from '../components/Notice.jsx';
@@ -62,6 +63,18 @@ export function MyReservationsPage() {
   const [cancelling, setCancelling] = useState(null);
   // La reserva cuyo QR se está mostrando.
   const [showingQr, setShowingQr] = useState(null);
+  const [searchParams] = useSearchParams();
+  // ?qr=<id>: se deriva de la URL y de la lista cargada, sin efectos (research R6 de la 004).
+  const qrId = searchParams.get('qr');
+  const qrReservation =
+    qrId && data
+      ? (items.find((r) => r.id === qrId && isActiveReservation(r) && r.pickup_code) ?? null)
+      : null;
+  const qrUnavailable = Boolean(qrId && data && !qrReservation);
+  const closeQr = () => {
+    setShowingQr(null);
+    if (qrId) setParams({ qr: '' });
+  };
 
   useEffect(() => {
     document.title = 'Mis reservas · Bookia';
@@ -189,6 +202,19 @@ export function MyReservationsPage() {
         </div>
       </div>
       <Notice message={notice} onDismiss={() => setNotice(null)} />
+      {qrUnavailable && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-warning-soft px-4 py-3 text-sm text-warning">
+          <p>Esa reserva ya no está activa: no tiene QR de recogida.</p>
+          <button
+            type="button"
+            onClick={closeQr}
+            aria-label="Cerrar aviso"
+            className="rounded-md px-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warning"
+          >
+            ×
+          </button>
+        </div>
+      )}
       {content}
 
       <ConfirmDialog
@@ -206,9 +232,9 @@ export function MyReservationsPage() {
         <ErrorMessage error={cancelling?.error} />
       </ConfirmDialog>
       <PickupQrDialog
-        reservation={showingQr}
+        reservation={showingQr ?? qrReservation}
         currency={config?.currency}
-        onClose={() => setShowingQr(null)}
+        onClose={closeQr}
       />
     </section>
   );

@@ -3,7 +3,7 @@
 Aplicación web para consultar libros y saber en qué puntos de venta están disponibles. Este repositorio contiene la **API REST** (Node.js + Express 5 + Mongoose 8 sobre MongoDB Atlas) y la **SPA** (React 19 + Vite + React Router 7 + Tailwind 4). Las siete historias de la feature `001` están implementadas en ambos lados.
 
 - Constitución del proyecto: [`.specify/memory/constitution.md`](.specify/memory/constitution.md)
-- Especificación, modelo de datos y contrato: [`specs/001-book-catalog-stores/`](specs/001-book-catalog-stores/) y, para «Mi cuenta», [`specs/002-my-account/`](specs/002-my-account/)
+- Especificación, modelo de datos y contrato: [`specs/001-book-catalog-stores/`](specs/001-book-catalog-stores/) ; para «Mi cuenta», [`specs/002-my-account/`](specs/002-my-account/); para el QR de recogida, [`specs/003-reservation-qr/`](specs/003-reservation-qr/), y para las notificaciones, [`specs/004-notifications/`](specs/004-notifications/)
 - Guía de arranque y escenarios de validación manual: [`quickstart.md`](specs/001-book-catalog-stores/quickstart.md). Las secciones 1 a 4 de este README la resumen.
 
 ## Estado de la implementación
@@ -34,6 +34,9 @@ Aplicación web para consultar libros y saber en qué puntos de venta están dis
 | Recorridos manuales de la 001 (T135) y de Mi cuenta (T046): resultados en `specs/*/checklists/validation.md` | ✅ |
 | Política de privacidad (`/privacidad`) y aviso en el registro | ✅ |
 | Mi cuenta (feature 002): ver y cambiar el nombre, cambiar la contraseña cerrando las demás sesiones, descargar los datos y borrar la cuenta | ✅ |
+| QR de recogida (feature 003): código `BK-XXXX-XXXX` en cada reserva, QR en «Mis reservas» y «Escanear reserva» en la administración (escrito o con pistola lectora) | ✅ |
+| QR de recogida: leer el QR con la cámara (historia 3 de la 003) | Pendiente |
+| Notificaciones (feature 004): campana en la cabecera con avisos de reserva lista (con «Mostrar QR»), cancelada, a punto de caducar y caducada | ✅ |
 
 Las valoraciones con estrellas (carrusel «Los mejor valorados» y ficha del libro) son **provisionales**: Bookia aún no tiene reseñas propias y usa valoraciones reales de Open Library guardadas en `frontend/src/services/topRatedSample.js`. Cuando exista el endpoint de reseñas, solo hay que cambiar `reviewsService.js`.
 
@@ -46,13 +49,15 @@ genres 1───* books 1───* store_books *───1 stores
 users 1───* reservations (libro + tienda, con copia de título, tienda y precio)
 users *───* books, a través de favorites
 users ── audit_logs (quién hizo cada alta, cambio o baja)
+users 1───* notifications (avisos sobre sus reservas)
 ```
 
 - **`books`**: título, autor, ISBN único (ISBN-10 o ISBN-13 válido), precio de referencia, `genre_id` → `genres`, y descripción, editorial y año opcionales. Autor y editorial son texto dentro del libro, como fija la spec.
 - **`stores`**: los puntos de venta (nombre, dirección, horario y teléfono opcional).
 - **`store_books`**: la relación N:M entre libros y tiendas, con el stock y un precio propio opcional.
-- **`reservations`**: una unidad de un libro en una tienda, con estado (`pending` → `ready` → `picked_up`, o `cancelled` / `expired`) y copia del título, la tienda y el precio al reservar.
+- **`reservations`**: una unidad de un libro en una tienda, con estado (`pending` → `ready` → `picked_up`, o `cancelled` / `expired`) y copia del título, la tienda y el precio al reservar. Cada una tiene un código de recogida único (`pickup_code`, feature 003).
 - **`favorites`**: los libros que cada usuario marca como favoritos; se borran al borrar el libro.
+- **`notifications`**: avisos de la campana sobre las reservas de cada usuario (feature 004); se crean en la misma transacción que el cambio de estado y se borran solos a los 90 días.
 - El detalle completo está en [`data-model.md`](specs/001-book-catalog-stores/data-model.md).
 
 ## Requisitos

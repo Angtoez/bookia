@@ -8,6 +8,7 @@ import { StoreBook } from '../models/StoreBook.js';
 import { User } from '../models/User.js';
 import { HttpError } from '../utils/httpError.js';
 import { record } from './auditService.js';
+import { notifyTransition } from './notificationService.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -78,6 +79,8 @@ export async function applyTransition(reservation, to, options, session) {
   );
   if (!updated) throw invalidTransition();
   if (to !== 'ready') await releaseCounters(reservation, to, session);
+  // El aviso a su titular va en la misma transacción que el cambio (feature 004, FR-005).
+  await notifyTransition(updated, to, session);
   // Las transiciones del administrador y del sistema se auditan (FR-027).
   if (options.audited) {
     await record(
