@@ -1,6 +1,7 @@
 // Reservas: las del usuario y su gestión por el administrador (US5, contracts/rest-api.md).
 import {
   createReservation,
+  findByPickupCode,
   listAllReservations,
   listUserReservations,
   toPublic,
@@ -37,4 +38,9 @@ export async function markReady(req, res) {
 export async function markPickedUp(req, res) {
   const reservation = await transition(req.validated.params.id, 'picked_up', { actor: req.user });
   res.json(toPublic(reservation));
+}
+
+/** Búsqueda por código de recogida en el mostrador (feature 003), solo para administradores. */
+export async function findByCode(req, res) {
+  res.json(toPublic(await findByPickupCode(req.validated.params.code)));
 }

@@ -23,3 +23,7 @@ export const listReservations = ({ status, store_id: storeId, page, limit } = {}
 export const markReady = (id) => apiRequest(`${reservationPath(id)}/ready`, { method: 'POST' });
 
 export const markPickedUp = (id) => apiRequest(`${reservationPath(id)}/pickup`, { method: 'POST' });
+
+/** Mostrador (feature 003): reserva con ese código de recogida; 404 si no existe. */
+export const findReservationByCode = (code) =>
+  apiRequest(`/reservations/byCode/${encodeURIComponent(code)}`);
