@@ -130,6 +130,7 @@ describe('caducidad al tocar los datos', () => {
         'created_at',
         'expires_at',
         'id',
+        'pickup_code',
         'price_cents',
         'ready_at',
         'status',

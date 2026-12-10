@@ -95,7 +95,9 @@
 | `POST /reservations/:id/ready` | admin | — | `200 Reservation`. `409 INVALID_TRANSITION`. Auditado. |
 | `POST /reservations/:id/pickup` | admin | — | `200 Reservation`. `409 INVALID_TRANSITION`. Auditado. |
 
-`Reservation` = `{"id", "book_id", "store_id", "book_title", "store_name", "store_address", "price_cents", "status": "pending"|"ready"|"picked_up"|"cancelled"|"expired", "cancel_reason", "created_at", "ready_at", "expires_at", "closed_at"}`
+`Reservation` = `{"id", "book_id", "store_id", "book_title", "store_name", "store_address", "price_cents", "status": "pending"|"ready"|"picked_up"|"cancelled"|"expired", "cancel_reason", "created_at", "ready_at", "expires_at", "closed_at", "pickup_code"}`
+
+`pickup_code` es el código de recogida (`BK-XXXX-XXXX`) que añade la [feature 003](../../003-reservation-qr/contracts/rest-api.md).
 
 Una reserva activa con `expires_at` vencido se devuelve ya como `expired` ([research R9](../research.md#r9-caducidad-de-reservas-fr-022d-sc-010)).
 

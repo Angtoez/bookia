@@ -3,6 +3,7 @@ import { createApp } from './app.js';
 import { ENV } from './config/env.js';
 import { connectDb, describeConnection, disconnectDb } from './config/db.js';
 import { startExpirationJob } from './jobs/expireReservations.js';
+import { ensurePickupCodes } from './services/pickupCodeService.js';
 
 async function main() {
   try {
@@ -13,6 +14,9 @@ async function main() {
     process.exit(1);
   }
   console.info(`MongoDB conectado (${describeConnection()})`);
+  // Reservas anteriores a la feature 003: reciben su código de recogida antes de abrir el puerto.
+  const assigned = await ensurePickupCodes();
+  if (assigned > 0) console.info(`Código de recogida asignado a ${assigned} reservas`);
   const stopExpirationJob = startExpirationJob();
 
   const server = createApp().listen(ENV.PORT, () => {

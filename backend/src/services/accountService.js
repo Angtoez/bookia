@@ -69,6 +69,7 @@ export async function buildAccountExport(user) {
       ready_at: orNull(r.ready_at),
       expires_at: orNull(r.expires_at),
       closed_at: orNull(r.closed_at),
+      pickup_code: orNull(r.pickup_code),
     })),
     // Un libro borrado desaparece de los favoritos (FR-022i de la 001).
     favorites: favorites
