@@ -132,23 +132,23 @@ Son las de la [feature 002](../002-my-account/tasks.md#convenciones-para-todas-l
 
 ## Phase 5: User Story 3 - Escanear con la cámara (Priority: P2)
 
-- [ ] T028 [US3] Instala `qr-scanner` en `frontend` y comprueba `npm run licenses`.
-- [ ] T029 [P] [US3] Escribe `frontend/tests/components/QrCameraScanner.test.jsx`, con `qr-scanner` mockeado:
+- [X] T028 [US3] Instala `qr-scanner` en `frontend` y comprueba `npm run licenses`.
+- [X] T029 [P] [US3] Escribe `frontend/tests/components/QrCameraScanner.test.jsx`, con `qr-scanner` mockeado:
   - sin cámara o con el permiso denegado muestra el aviso;
   - un código válido llama a `onCode` una sola vez aunque se lea varias veces;
   - un QR ajeno muestra «Este QR no es de una reserva de Bookia»;
   - al desmontar llama a `destroy`.
-- [ ] T030 [US3] Crea `frontend/src/components/QrCameraScanner.jsx`, con `import()` dinámico ([R8](./research.md#r8-leer-el-qr-con-la-cámara-historia-3)), y úsalo en `ScanReservationDialog`.
-- [ ] T031 [US3] Comprueba en el navegador la CSP con el *worker*. Si hace falta, añade `worker-src 'self' blob:` en `backend/src/app.js`.
-- [ ] T032 [US3] Añade a `PrivacyPage.jsx` que las imágenes de la cámara se procesan en el dispositivo y no se envían ni se guardan.
+- [X] T030 [US3] Crea `frontend/src/components/QrCameraScanner.jsx`, con `import()` dinámico ([R8](./research.md#r8-leer-el-qr-con-la-cámara-historia-3)), y úsalo en `ScanReservationDialog`.
+- [X] T031 [US3] Comprueba en el navegador la CSP con el *worker*. Si hace falta, añade `worker-src 'self' blob:` en `backend/src/app.js`.
+- [X] T032 [US3] Añade a `PrivacyPage.jsx` que las imágenes de la cámara se procesan en el dispositivo y no se envían ni se guardan.
 
 ---
 
 ## Phase 6: Polish
 
-- [ ] T033 `npm run lint`, `npm test` con cobertura y `npm run licenses` en verde.
-- [ ] T034 Actualiza `README.md` y `CLAUDE.md`.
-- [ ] T035 Recorrido manual del [quickstart](./quickstart.md), con los resultados en `checklists/validation.md`.
+- [X] T033 `npm run lint`, `npm test` con cobertura y `npm run licenses` en verde.
+- [X] T034 Actualiza `README.md` y `CLAUDE.md`.
+- [X] T035 Recorrido manual del [quickstart](./quickstart.md), con los resultados en `checklists/validation.md`.
 
 ---
 
